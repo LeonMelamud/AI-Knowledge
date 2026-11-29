@@ -431,17 +431,16 @@ tools:
     company: Midjourney, Inc.
     url: https://www.midjourney.com/
     description: |
-      Midjourney is a sophisticated AI image generation platform that creates detailed, artistic visuals from text descriptions. It transforms written prompts into high-quality images spanning various styles, from photorealistic renderings to stylized illustrations and abstract art, with remarkable control over aesthetic elements.
+      Midjourney is an AI image creation platform that turns text descriptions into visuals. Users can guide the subject, composition, lighting and artistic style through prompts and reference images, then refine the results.
 
       Key capabilities:
-      - High-quality image generation from text prompts with impressive detail and coherence
-      - Versatile style control spanning photorealism, illustration, painting, concept art, and abstract styles
-      - Fine-tuning options for composition, lighting, perspective, and artistic elements
-      - Version history and variation creation for iterative refinement
-      - Community features for sharing and inspiration
-      - Ongoing model updates that improve image quality, prompt adherence, and creative control
+      - Image generation from text prompts, with optional image references to guide the result
+      - Style References that transfer visual qualities such as colors, textures and lighting without copying the reference's subjects
+      - A web Editor for cropping, panning, changing aspect ratio and regenerating selected regions
+      - Reusable prompts, images and style references for exploring variations on a concept
+      - Creation through the website or Discord, with a community for inspiration and prompting help
 
-      Midjourney is widely used by artists, designers, creative professionals, marketers, and hobbyists seeking to visualize concepts, generate inspiration, create assets for projects, or explore creative possibilities. Its web app and Discord community make it a collaborative environment for AI art creation and experimentation.
+      Midjourney is useful for artists, designers, marketers and hobbyists who want to visualize concepts, develop project assets or explore different visual directions. The website and Discord offer different workflows; supported controls depend on the model and interface.
 
 
   - name: Tensor.Art
