@@ -46,20 +46,6 @@ tools:
 
       Gemini is available in different model tiers, including Pro, Flash and on-device Nano, suited to different use cases from enterprise applications to on-device deployment. It's particularly valuable for developers, researchers, content creators, and professionals who need to work across different content formats and leverage Google's knowledge systems.
 
-  - name: STORM
-    company: Stanford University
-    url: https://storm.genie.stanford.edu/
-    description: |
-      STORM is a research project from Stanford University that uses large language models to write long, Wikipedia-style articles grounded in web sources. Rather than drafting immediately, it concentrates on the pre-writing stage: researching a topic from several perspectives and building an outline before the article is written.
-
-      Key capabilities:
-      - Discovers different perspectives on a topic before writing
-      - Simulates conversations in which those perspectives question a retrieval-grounded expert
-      - Organizes the collected information into an outline, then into a full article with citations
-      - Public web demo, with the research code available as open source (stanford-oval/storm on GitHub)
-
-      STORM is useful for students, researchers, writers and analysts who need a cited first overview of an unfamiliar topic, and for developers studying research-and-writing agents. Its output is a starting point that still needs human fact-checking.
-
   - name: Fiscal.ai
     company: Fiscal.ai (formerly FinChat)
     url: https://fiscal.ai/
@@ -485,6 +471,20 @@ tools:
 - id: educational-resources
   title: Educational Resources
   items:
+
+  - name: STORM
+    company: Stanford University
+    url: https://storm.genie.stanford.edu/
+    description: |
+      STORM is a research project from Stanford University that uses large language models to write long, Wikipedia-style articles grounded in web sources. Rather than drafting immediately, it concentrates on the pre-writing stage: researching a topic from several perspectives and building an outline before the article is written.
+
+      Key capabilities:
+      - Discovers different perspectives on a topic before writing
+      - Simulates conversations in which those perspectives question a retrieval-grounded expert
+      - Organizes the collected information into an outline, then into a full article with citations
+      - Public web demo, with the research code available as open source (stanford-oval/storm on GitHub)
+
+      STORM is useful for students, researchers, writers and analysts who need a cited first overview of an unfamiliar topic, and for developers studying research-and-writing agents. Its output is a starting point that still needs human fact-checking.
 
   - name: GenAI Agents
     company: NirDiamant
