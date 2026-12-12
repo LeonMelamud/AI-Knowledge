@@ -1,4 +1,137 @@
 hot_news:
+  - section: Image Models Shift from Flat Generation to Editable Assets
+    date: '2026-12-12'
+    topics:
+      - title: Google launches Nano Banana 3 with layers, transparency and SVG output
+        description: >
+          Google's December 8 release adds object-level control and reusable design assets to its
+          image-generation and editing workflow.
+
+          Key developments:
+
+          - Flat images can be split into background, object and text layers; prompts can target
+          individual objects, exact hex colors and transparent backgrounds
+
+          - The API and Google Flow support layered SVG output with editable text; native 1K and
+          2K images can be upscaled to 4K or 8K
+
+          - Access is rolling out across Gemini, Flow and developer tools, with features varying by
+          product; Google's consistency improvements are vendor claims, not a guarantee for every edit
+        questions:
+          - question: Can every Nano Banana 3 interface export editable SVG files?
+            answer: >-
+              Google specifically lists SVG output for the API and Google Flow. Features vary by
+              product, so availability in those tools does not imply the same export controls exist
+              in the Gemini app.
+        links:
+          - name: Google - Nano Banana 3 creative controls
+            url: https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3
+      - title: Ideogram releases 4.6 dev weights for local image generation and iterative editing
+        description: >
+          Ideogram's open-weight release brings its image-editing workflow to self-hosted systems,
+          with quantized checkpoints and a separate license for the model weights.
+
+          Key developments:
+
+          - The 9.3B-parameter model combines text-to-image generation, reference images and
+          successive edits in one checkpoint, supporting output up to 4096 by 4096 pixels
+
+          - Published downloads are 38 GB for bf16, 21 GB for fp8 and 14 GB for nf4, including
+          auxiliary components; the quantized variants are documented to fit a single 24 GB GPU
+
+          - Code is Apache-2.0, but weights use the Ideogram 4.6 Non-Commercial license, with a
+          limited commercial allowance below US$1M annual revenue and separate terms for API hosting
+        questions:
+          - question: Are Ideogram 4.6 dev weights unrestricted for commercial use?
+            answer: >-
+              No. The model license permits non-commercial use and commercial use below US$1M
+              total annual revenue, including affiliates. Providing an API or hosting service
+              requires a separate agreement. Download access also requires accepting the license.
+        links:
+          - name: Ideogram - 4.6 dev model card, weights and license
+            url: https://huggingface.co/ideogram-ai/Ideogram-4.6-dev
+          - name: Ideogram - Inference code and documentation
+            url: https://github.com/ideogram-oss/ideogram4.6
+  - section: Video Generation Combines References and Editing in One Workflow
+    date: '2026-12-12'
+    topics:
+      - title: Black Forest Labs introduces FLUX 3.1 Video for mixed image, clip and audio references
+        description: >
+          FLUX 3.1 Video combines existing creative assets into video with sound, extending beyond
+          text prompts and single-image animation.
+
+          Key developments:
+
+          - A single request can combine images, video clips and audio; prompts specify which
+          reference supplies a character, setting, movement or soundtrack
+
+          - The same endpoint supports text-to-video, starting-frame animation and editing an
+          existing clip, with Fast and Quality settings through the BFL API
+
+          - BFL reports first-place reference-to-video results on Design Arena at launch, but
+          warns that long clips, many references and action-heavy scenes remain difficult
+        questions:
+          - question: What is the practical advantage of FLUX 3.1 Video's multi-reference input?
+            answer: >-
+              Teams can reuse a product photo, a setting image, motion from a clip and an audio
+              reference in one generation. BFL recommends building short shots with one to three
+              references and clearly describing each reference's role for more consistent results.
+        links:
+          - name: Black Forest Labs - Introducing FLUX 3.1 Video
+            url: https://bfl.ai/blog/flux-3-1-video
+          - name: BFL - FLUX 3.1 Video API overview
+            url: https://docs.bfl.ai/flux_3_1/flux31_video_overview
+  - section: Self-Hosted Models and Portable Context Broaden Agent Choices
+    date: '2026-12-12'
+    topics:
+      - title: Qwen4-35B-A3B brings long-context multimodal weights to self-hosted deployments
+        description: >
+          Qwen's new downloadable model targets efficient long-running work, combining visual input
+          with hybrid attention and adjustable reasoning effort.
+
+          Key developments:
+
+          - The model card lists 35B main parameters with 3B activated, plus 20B n-gram embeddings
+          and 2B MTP parameters; the small active count does not describe the full storage footprint
+
+          - Native context is 1,048,576 tokens, with image and video input and support across
+          inference stacks including vLLM, SGLang and local deployment tools
+
+          - Reasoning effort ranges from off to xhigh; Qwen warns that lower per-turn effort can
+          cause more retries and increase overall cost in multi-step agent tasks
+        questions:
+          - question: Does Qwen4-35B-A3B need memory for only three billion parameters?
+            answer: >-
+              No. Three billion is the activated main-model parameter count, not the complete
+              checkpoint size. The card also lists 35B main parameters, 20B n-gram embeddings and
+              2B MTP parameters; memory needs depend on precision, runtime and context length.
+        links:
+          - name: Qwen - Qwen4-35B-A3B model card and weights
+            url: https://huggingface.co/Qwen/Qwen4-35B-A3B
+      - title: Interoperable Context letter calls for reusable skills and knowledge across agents
+        description: >
+          This week's Interoperable Context initiative argues that adopting a new agent should not
+          require rebuilding shared instructions, skills and knowledge from scratch.
+
+          Key developments:
+
+          - The letter proposes reusing knowledge bases, plugins, skills, instructions and
+          agent-created documents through common formats and protocols
+
+          - It names MCP, AGENTS.md, Agent Skills and Agent Plugins as foundations and commits
+          participating companies to adopting, extending and developing standards
+
+          - This is a direction-setting commitment, not a shipped universal migration feature;
+          conversation histories, memories and proprietary internal states may remain private
+        questions:
+          - question: Does Interoperable Context guarantee that all agent memories can be exported?
+            answer: >-
+              No. The letter explicitly allows conversation histories, memories, personalization
+              and internal states to remain private within a platform. It focuses on interoperable
+              forms of context and does not provide a universal export feature or rollout date.
+        links:
+          - name: Interoperable Context - Industry letter
+            url: https://interoperable-context.org/letter
   - section: Large Agent Models Expand Downloadable and Hosted Options
     date: '2026-12-05'
     topics:
