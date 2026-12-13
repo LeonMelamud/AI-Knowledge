@@ -214,9 +214,15 @@ tools:
     company: Hugging Face
     url: https://huggingface.co/transformers/
     description: |
-      Hugging Face Transformers is a library for advanced language models, providing easy access to pre-trained models.
-      It includes leading architectures for natural language processing (NLP) such as BERT, GPT-2, RoBERTa, XLM, and more.
-      The library allows easy use of these models for tasks such as text classification, entity recognition, question answering, and more.
+      Hugging Face Transformers provides model definitions and APIs for pretrained models across text, computer vision, audio, video, and multimodal tasks. It supports both inference and training, rather than only natural language processing.
+
+      Key capabilities:
+      - Load pretrained models from the Hugging Face Hub and run task-specific inference pipelines
+      - Generate text and work with images, audio, video, or combinations of these inputs, depending on the model
+      - Fine-tune pretrained models on your own data using training APIs
+      - Use Transformers model definitions with inference engines such as vLLM and SGLang
+
+      Transformers is useful for developers and researchers building AI applications, evaluating pretrained models, or adapting them to specialized tasks. Supported inputs and hardware requirements depend on the selected model; consult its model card and the documentation for your installed library version.
     recentUpdates: |
       The wider Hugging Face ecosystem includes Transformers.js for running models in JavaScript and the browser. Consult the official release notes for changes in the version you use.
 
