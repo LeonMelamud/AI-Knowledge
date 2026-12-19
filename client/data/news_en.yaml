@@ -1,4 +1,122 @@
 hot_news:
+  - section: Desktop Agents Get Faster Interaction and Parallel Tools
+    date: '2026-12-19'
+    topics:
+      - title: OpenAI launches Skydive for real-time voice control of a Mac
+        description: >
+          Skydive brings live screen understanding and spoken instructions to the ChatGPT desktop
+          app, letting users steer actions while they happen rather than delegate an entire task.
+
+          Key developments:
+
+          - A continuous desktop video feed and native audio input let the assistant click, type and
+          navigate across apps; moving the mouse gives the user priority and control
+
+          - OpenAI reports 17 times faster action response at Default speed, but its separate
+          OSWorld task-completion comparison is over five times faster, not 17 times
+
+          - Launch access covers Pro users outside the EEA, UK and Switzerland and Business Premium
+          globally on macOS; usage draws from shared ChatGPT and Codex allowances
+        questions:
+          - question: Does Skydive's 17-times-faster claim mean every task finishes 17 times faster?
+            answer: >-
+              No. That figure measures seeing new screen information and responding with an action
+              in OpenAI's test. Its separate desktop-task evaluation reports about two minutes per
+              task versus eleven before. App and website delays still affect completion time.
+          - question: Does OpenAI store Skydive screen recordings and microphone audio?
+            answer: >-
+              OpenAI says it does not store or retain those images, videos or audio. It may retain a
+              prompt transcript, a text summary of the screen and action records if safety checks
+              flag a concern, so this is not a promise that no session data is retained.
+        links:
+          - name: OpenAI - Meet Skydive
+            url: https://openai.com/index/meet-skydive
+      - title: DeepSeek releases Flash-1214 weights with parallel tool calling
+        description: >
+          DeepSeek-V4.1-Flash-1214 updates the downloadable Flash model for coding and longer agent
+          tasks, with a focus on reducing time spent waiting between tool calls.
+
+          Key developments:
+
+          - Parallel tool calling reduces sequential round trips while keeping output length
+          comparable to the October release, according to DeepSeek
+
+          - The model card lists a one-million-token context window and MIT-licensed code and
+          weights, with local inference and prompt-encoding documentation
+
+          - Vendor benchmarks show gains over Flash-1017, but use specific agent harnesses and
+          evaluation subsets; the company says leading proprietary models remain ahead overall
+        questions:
+          - question: Does downloading Flash-1214 automatically give it control of a computer?
+            answer: >-
+              No. The checkpoint needs an inference runtime and an agent framework that implements
+              tool execution and permissions. DeepSeek's protocol toolkit handles prompt encoding
+              and response parsing, not inference, HTTP transport or executing tools.
+        links:
+          - name: DeepSeek - Flash-1214 model card, weights and license
+            url: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214
+          - name: DeepSeek - Protocol-aware prompt toolkit
+            url: https://github.com/deepseek-ai/deepseek-recipe
+  - section: Scientific Agents Move from Candidate Ideas to Experimental Follow-Up
+    date: '2026-12-19'
+    topics:
+      - title: Anthropic opens Claude Conjectures and pledges up to $100 million for research
+        description: >
+          Anthropic published a curated biology catalog from teams of Claude agents analyzing public
+          scientific data, inviting independent researchers to test the proposed findings.
+
+          Key developments:
+
+          - Several hundred curated conjectures were selected from tens of thousands of candidate
+          leads and refined by human scientists; most have not been experimentally confirmed
+
+          - Anthropic reports preliminary laboratory support for four conjectures, including a new
+          family of RNA-guided DNA-cutting enzymes, not a proven clinical gene-editing platform
+
+          - Accepted academic or nonprofit projects receive an initial $120,000 cash award and
+          $100,000 in Claude credits; the overall grant commitment is up to $100 million
+        questions:
+          - question: Are Claude Conjectures confirmed scientific discoveries?
+            answer: >-
+              No. Anthropic defines them as specific claims supported by evidence but not yet
+              confirmed experimentally. Four have preliminary laboratory support, and some catalog
+              entries may prove false or turn out to be known already. Independent testing matters.
+        links:
+          - name: Anthropic - Introducing Claude Conjectures
+            url: https://www.anthropic.com/conjectures
+          - name: Claude Conjectures - Open catalog and grant applications
+            url: https://conjectures.claude.com/
+  - section: Music Generation Becomes an Editable Production Workflow
+    date: '2026-12-19'
+    topics:
+      - title: Google launches Lyria 4 with song planning, reference audio and targeted edits
+        description: >
+          Google's new music model shifts from generating a complete clip in one pass to planning
+          and revising a track around a musician's own material.
+
+          Key developments:
+
+          - A timestamped song plan maps sections, tempo, instruments and lyrics before generation;
+          tracks can run from 45 seconds to five minutes with 48kHz audio
+
+          - Users can build around recordings, rework a selected section or replace instrument stems
+          while preserving other parts; very fine local edits remain a documented limitation
+
+          - Rollout spans Flow Music, AI Studio and the Gemini API; the Gemini app starts as an
+          eligible Ultra preview without the full editing workflow, and API vocal uploads are
+          pending
+        questions:
+          - question: Are all Lyria 4 editing and audio-upload features available in every Google app?
+            answer: >-
+              No. Flow Music offers the studio workflow, while the initial Gemini app preview
+              focuses on generation and audio uploads, with editing planned later. Google lists
+              instrumental uploads for developer tools and says vocal uploads are coming soon.
+        links:
+          - name: Google DeepMind - Lyria 4 music generation and co-production
+            url: https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4
+          - name: Google Labs - Lyria 4 in Flow Music
+            url: >-
+              https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4
   - section: Image Models Shift from Flat Generation to Editable Assets
     date: '2026-12-12'
     topics:
@@ -12,11 +130,12 @@ hot_news:
           - Flat images can be split into background, object and text layers; prompts can target
           individual objects, exact hex colors and transparent backgrounds
 
-          - The API and Google Flow support layered SVG output with editable text; native 1K and
-          2K images can be upscaled to 4K or 8K
+          - The API and Google Flow support layered SVG output with editable text; native 1K and 2K
+          images can be upscaled to 4K or 8K
 
           - Access is rolling out across Gemini, Flow and developer tools, with features varying by
-          product; Google's consistency improvements are vendor claims, not a guarantee for every edit
+          product; Google's consistency improvements are vendor claims, not a guarantee for every
+          edit
         questions:
           - question: Can every Nano Banana 3 interface export editable SVG files?
             answer: >-
@@ -44,9 +163,9 @@ hot_news:
         questions:
           - question: Are Ideogram 4.6 dev weights unrestricted for commercial use?
             answer: >-
-              No. The model license permits non-commercial use and commercial use below US$1M
-              total annual revenue, including affiliates. Providing an API or hosting service
-              requires a separate agreement. Download access also requires accepting the license.
+              No. The model license permits non-commercial use and commercial use below US$1M total
+              annual revenue, including affiliates. Providing an API or hosting service requires a
+              separate agreement. Download access also requires accepting the license.
         links:
           - name: Ideogram - 4.6 dev model card, weights and license
             url: https://huggingface.co/ideogram-ai/Ideogram-4.6-dev
@@ -68,8 +187,8 @@ hot_news:
           - The same endpoint supports text-to-video, starting-frame animation and editing an
           existing clip, with Fast and Quality settings through the BFL API
 
-          - BFL reports first-place reference-to-video results on Design Arena at launch, but
-          warns that long clips, many references and action-heavy scenes remain difficult
+          - BFL reports first-place reference-to-video results on Design Arena at launch, but warns
+          that long clips, many references and action-heavy scenes remain difficult
         questions:
           - question: What is the practical advantage of FLUX 3.1 Video's multi-reference input?
             answer: >-
@@ -103,8 +222,8 @@ hot_news:
           - question: Does Qwen4-35B-A3B need memory for only three billion parameters?
             answer: >-
               No. Three billion is the activated main-model parameter count, not the complete
-              checkpoint size. The card also lists 35B main parameters, 20B n-gram embeddings and
-              2B MTP parameters; memory needs depend on precision, runtime and context length.
+              checkpoint size. The card also lists 35B main parameters, 20B n-gram embeddings and 2B
+              MTP parameters; memory needs depend on precision, runtime and context length.
         links:
           - name: Qwen - Qwen4-35B-A3B model card and weights
             url: https://huggingface.co/Qwen/Qwen4-35B-A3B
@@ -126,9 +245,9 @@ hot_news:
         questions:
           - question: Does Interoperable Context guarantee that all agent memories can be exported?
             answer: >-
-              No. The letter explicitly allows conversation histories, memories, personalization
-              and internal states to remain private within a platform. It focuses on interoperable
-              forms of context and does not provide a universal export feature or rollout date.
+              No. The letter explicitly allows conversation histories, memories, personalization and
+              internal states to remain private within a platform. It focuses on interoperable forms
+              of context and does not provide a universal export feature or rollout date.
         links:
           - name: Interoperable Context - Industry letter
             url: https://interoperable-context.org/letter
@@ -2669,36 +2788,6 @@ hot_news:
         links:
           - name: OpenAI News
             url: https://openai.com/news/
-  - section: Open Source LLMs
-    date: '2026-06-13'
-    topics:
-      - title: 'A Big Month for Open Weights: MiniMax M3, Nemotron 3 Ultra, Kimi K2.7, GLM-5.2'
-        description: >
-          The open-weight ecosystem shipped four significant models in the first two weeks of June
-          2026, continuing to close the gap with proprietary frontier models.
-
-
-          Key releases:
-
-          - MiniMax M3 (June 1): 1-million-token context window and 59.0% on SWE-bench Pro
-
-          - NVIDIA Nemotron 3 Ultra (June 4): 550B parameters under a fully permissive license
-
-          - Kimi K2.7 Code (June 12): 1-trillion-parameter coding model using about 30% fewer
-          thinking tokens than its predecessor
-
-          - GLM-5.2 from Z.ai (June 13): 1M context, 91.2% on GPQA Diamond and 99.2% on AIME 2026 —
-          top of the open-weight field on reasoning
-        questions:
-          - question: How close are open-source models to proprietary ones in 2026?
-            answer: >-
-              Very close on many benchmarks. Open-weight models like GLM-5.2 score over 91% on GPQA
-              Diamond and handle million-token contexts, rivaling proprietary models on reasoning
-              tasks, though frontier proprietary models still lead on the hardest agentic and
-              multimodal workloads.
-        links:
-          - name: Open-source LLM tracker
-            url: https://llm-stats.com/ai-news
   - section: Big Companies & Industry
     date: '2026-07-03'
     topics:
