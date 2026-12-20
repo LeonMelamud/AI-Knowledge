@@ -147,9 +147,16 @@ tools:
       Gemini CLI is Google's open-source terminal AI agent powered by Gemini. It brings a large context window, built-in web grounding and MCP support to the command line. Google has transitioned free individual users and Google AI Pro and Ultra subscribers to Antigravity CLI. Gemini CLI remains available through Gemini Code Assist Standard and Enterprise licenses and supported paid API access; availability and quotas depend on the authentication method and account.
   - name: Continue
     company: Continue, Inc.
-    url: https://www.continue.dev/
+    url: https://github.com/continuedev/continue
     description: |
-      Continue is an open-source AI code assistant that enhances developer productivity by providing custom autocomplete and chat experiences within the IDE. It supports integration with various models and contexts, allowing developers to remain in flow while coding and accelerating development with a plug-and-play system.
+      Continue is an open-source coding agent whose company was acquired by Cursor. Its repository is now read-only and no longer actively maintained, so it should not be presented as an actively developed alternative to current coding tools.
+
+      Available code and interfaces:
+      - A command-line coding agent
+      - A VS Code extension and a JetBrains plugin
+      - An Apache-licensed codebase that remains available for reuse and study
+
+      Continue is relevant to existing users and developers studying or adapting its code. Teams choosing a tool for new projects should account for the lack of active maintenance; the maintainers recommend the CLI over the JetBrains plugin.
 
 - id: libraries
   title: Open-Source Libraries/Tools
