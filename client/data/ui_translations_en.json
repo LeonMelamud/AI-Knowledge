@@ -82,7 +82,7 @@
   "aboutWhatTitle": "What is here",
   "aboutWhat": "Concept sections explain AI terminology twice over — a one-line definition for orientation and a fuller explanation for depth. Tool sections are a curated directory: each entry names the vendor and says what the tool is actually for, rather than reprinting marketing copy. The news digest is assembled from publisher feeds every day, and the token calculator answers the most common practical question when working with language models.",
   "aboutWhoTitle": "Who maintains it",
-  "aboutWho": "Leon Melamud — an AI and cloud-architecture practitioner working on generative AI, agents and automation, and a co-founder of several Israeli AI communities. The guide started as a way to give newcomers one honest reference instead of a pile of vendor blog posts.",
+  "aboutWho": "Leon Melamud — Head of AI, AWS Superstar and n8n Ambassador, and co-founder of Israeli AI communities including MCP Israel, Israel n8n, AI Transformation Leaders, The Agentcy and Physical AI Israel. The guide started as a way to give newcomers one honest reference instead of a pile of vendor blog posts.",
   "aboutHowTitle": "How the content is produced",
   "aboutHow": "Content is authored as structured YAML and JSON in a public repository and rendered as a static site. There is no CMS and no database. The news digest is refreshed by a scheduled build that reads publisher RSS feeds; every other change is a commit, so the full history of what changed and when is public. Corrections are welcome as an issue or a pull request.",
   "aboutStanceTitle": "Editorial stance",

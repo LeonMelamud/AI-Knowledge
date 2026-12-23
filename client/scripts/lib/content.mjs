@@ -245,7 +245,7 @@ export const SITE_FAQ = [
   },
   {
     question: 'Who writes and maintains it?',
-    answer: `${AUTHOR}, an AI and cloud architecture practitioner. The content lives as YAML and JSON in the public repository ${REPO_URL}, so every change is visible in its git history.`,
+    answer: `${AUTHOR}, Head of AI, AWS Superstar and n8n Ambassador. The content lives as YAML and JSON in the public repository ${REPO_URL}, so every change is visible in its git history.`,
   },
   {
     question: 'How can an AI agent or LLM consume this site?',
@@ -407,7 +407,7 @@ Site index: ${BASE_URL}llms.txt
     <h2>What is here</h2>
     ${p(`Concept sections explain artificial-intelligence terminology twice over — a one-line definition for orientation and a fuller explanation for depth. Tool sections are a curated directory: each entry names the vendor and says what the tool is actually for, rather than reprinting marketing copy. The news digest is assembled from publisher feeds every day, and the token calculator answers the single most common practical question when working with language models.`)}
     <h2>Who maintains it</h2>
-    ${p(`${AUTHOR} — an AI and cloud-architecture practitioner working on generative AI, agents and automation, and a co-founder of several Israeli AI communities. The guide started as a way to give newcomers one honest reference instead of a pile of vendor blog posts.`)}
+    ${p(`${AUTHOR} — Head of AI, AWS Superstar and n8n Ambassador, and co-founder of Israeli AI communities including MCP Israel, Israel n8n, AI Transformation Leaders, The Agentcy and Physical AI Israel. The guide started as a way to give newcomers one honest reference instead of a pile of vendor blog posts.`)}
     <h2>How the content is produced</h2>
     ${p('Content is authored as structured YAML and JSON in a public repository and rendered by a static site generator. There is no CMS and no database. The news digest is refreshed by a scheduled build that reads publisher RSS feeds; every other change is a commit, so the full history of what changed and when is public.')}
     ${p('Corrections are welcome: the fastest route is an issue or pull request in the repository.')}
@@ -431,7 +431,7 @@ Concept sections explain AI terminology twice over — a one-line definition and
 
 ## Who maintains it
 
-${AUTHOR} — an AI and cloud-architecture practitioner working on generative AI, agents and automation, and a co-founder of several Israeli AI communities.
+${AUTHOR} — Head of AI, AWS Superstar and n8n Ambassador, and co-founder of Israeli AI communities including MCP Israel, Israel n8n, AI Transformation Leaders, The Agentcy and Physical AI Israel.
 
 ## How the content is produced
 
