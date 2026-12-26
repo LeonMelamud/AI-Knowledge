@@ -1,4 +1,113 @@
 hot_news:
+  - section: Frontier Models Advance Coding, Design and Physical Engineering
+    date: '2026-12-26'
+    topics:
+      - title: Anthropic launches Claude Opus 5.6 and Sonnet 5.6 at unchanged token prices
+        description: >
+          Anthropic's December 21 release improves coding, analysis and visual work, while making
+          Sonnet 5.6 the default model for free Claude accounts.
+
+          Key developments:
+
+          - Opus costs $4 per million input tokens and $20 per million output tokens; Sonnet costs
+          $2 and $10 respectively, matching their predecessors
+
+          - Anthropic reports stronger spatial reasoning, document reading and computer use;
+          Claude 3D Builds adds an artifact workflow for refining and exporting 3D objects
+
+          - Both models require thinking to remain enabled in API requests; unchanged token prices
+          do not guarantee unchanged task costs, with Sonnet using more tools at default settings
+        questions:
+          - question: Can Claude Opus 5.6 generate images and videos directly?
+            answer: >-
+              No. Anthropic says it creates visual outputs by writing software or operating tools
+              such as Blender, not by directly generating image or video pixels as a dedicated
+              media model would.
+          - question: Is Sonnet 5.6 free, and can developers disable thinking?
+            answer: >-
+              Sonnet 5.6 is the default on Claude's free plan, but API use is billed separately.
+              Thinking is always on for both new models; API requests that disable it return an
+              error, so existing integrations should be tested before migration.
+        links:
+          - name: Anthropic - Introducing Claude Opus 5.6 and Sonnet 5.6
+            url: https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
+      - title: OpenAI introduces Voyager with limited partner access to GPT-Ada
+        description: >
+          OpenAI's new program gives selected companies and research organizations access to
+          emerging capabilities for software, chip design, robotics and physical engineering.
+
+          Key developments:
+
+          - GPT-Ada is the first model offered through Voyager, with partner access planned through
+          Codex, the OpenAI API and partner platforms rather than a general public release
+
+          - OpenAI reports that 90% of maximum-effort RISC-V core designs passed its criteria;
+          throughput estimates came from simulation and EDA tools, not manufactured chips
+
+          - Internal robotics tests span 50 tasks in simulation and on real hardware; OpenAI
+          stresses that practical robotics will require higher standards of safety and reliability
+        questions:
+          - question: Is GPT-Ada available to everyone through the OpenAI API?
+            answer: >-
+              No. Voyager starts with a small group of companies and research organizations.
+              OpenAI grants access for specific use cases; its announcement is not a public API
+              launch or a guarantee of production-ready robot control.
+        links:
+          - name: OpenAI - Introducing OpenAI Voyager
+            url: https://openai.com/index/voyager
+  - section: Live Voice Gains Vision and Open Audio Tools Gain More Control
+    date: '2026-12-26'
+    topics:
+      - title: GPT-Live-1.2 brings simultaneous listening, speaking and video understanding
+        description: >
+          OpenAI extends its full-duplex voice architecture to live video, enabling assistants to
+          respond to a camera feed or shared phone screen while a conversation continues.
+
+          Key developments:
+
+          - GPT-Live-1.2 is the default voice model for Plus, Pro, Business and Enterprise users;
+          live video and screen sharing are available in ChatGPT on iOS and Android
+
+          - Developers can use full-duplex video through the API and tune conversational timing
+          with the new speech_eagerness parameter; Free and Go accounts get GPT-Live-1.2 Quip
+
+          - OpenAI warns that live video can miss quick movements, misread small text or incorrectly
+          assume a step was completed, so real-time guidance still needs user verification
+        questions:
+          - question: Does GPT-Live-1.2 keep the camera active during every voice conversation?
+            answer: >-
+              No. OpenAI says the camera is active only when the user turns on live video.
+              Sharing the phone screen is a separate user action. Real-time visual understanding
+              does not remove the need to check important instructions and observations.
+        links:
+          - name: OpenAI - Introducing GPT-Live-1.2 with full-duplex video
+            url: https://openai.com/index/introducing-gpt-live-1-2
+      - title: Inworld releases Voice Isolator v1.5 with local speech and stereo vocal separation
+        description: >
+          Inworld's open audio-cleanup release adds selectable separation modes and preserves
+          natural room reverberation in offline speech processing.
+
+          Key developments:
+
+          - The 48 kHz offline model can retain the main speaker, keep all speakers in a
+          conversation, or separate stereo vocals and accompaniment
+
+          - Code and model weights are Apache-2.0; the separate realtime checkpoint remains
+          voice-isolator-v1-realtime rather than a newly released v1.5 streaming model
+
+          - The model removes unwanted sound but does not reconstruct missing frequencies;
+          sustained or heavily processed vocals can drop out and loud drums can reduce brightness
+        questions:
+          - question: Is Voice Isolator v1.5 an audio-restoration model?
+            answer: >-
+              No. Inworld describes it as denoising and separation: it removes surrounding noise,
+              music or competing voices without rebuilding audio information lost in the original
+              recording. The offline and realtime checkpoints also have different capabilities.
+        links:
+          - name: Inworld - Voice Isolator v1.5 model card and weights
+            url: https://huggingface.co/inworld/voice-isolator-v1.5
+          - name: Inworld - Voice Isolator source code
+            url: https://github.com/inworld-ai/voice-isolator
   - section: Desktop Agents Get Faster Interaction and Parallel Tools
     date: '2026-12-19'
     topics:
