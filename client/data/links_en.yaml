@@ -256,9 +256,16 @@ tools:
     company: LangChain
     url: https://github.com/langchain-ai/langgraph
     description: |
-      LangGraph is a Python library that extends the capabilities of LangChain for building complex LLM-based applications.
-      It allows the creation of information flow and control graphs, composed of various components such as LLMs, tools, and external information sources.
-      LangGraph provides a framework for describing and implementing complex, multi-stage processes such as planning, problem-solving, and decision-making.
+      LangGraph is a low-level orchestration framework for long-running, stateful agents and workflows. It is built by the LangChain team but can be used without LangChain; Python and JavaScript/TypeScript libraries are available.
+
+      Key capabilities:
+      - Explicit control over state and execution flow through graph nodes and edges
+      - Combining deterministic code with model-driven steps in the same workflow
+      - Checkpointing state and resuming after failures or pauses
+      - Human-in-the-loop interrupts for inspecting or editing state before continuing
+      - Streaming tokens, state updates, and other execution events
+
+      LangGraph is useful for developers who need fine-grained control over multi-step agents, approval workflows, or processes that must preserve state across interruptions. LangChain integrations are optional, rather than a requirement for using the framework.
     recentUpdates: |
       LangGraph is developed by the LangChain team as a lower-level framework for long-running, stateful agents, with persistence, human-in-the-loop interrupts and streaming.
       Consult the official changelog for recent changes.
