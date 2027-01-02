@@ -27,15 +27,17 @@ written by hand.
 | Site index for LLMs | `/llms.txt`, `/llms-full.txt` | Curated index (hand-written, in `public/`) and the whole knowledge base as one document |
 | Scoped indexes | `/docs/llms.txt`, `/api/llms.txt` | Content half and programmatic half separately |
 | Structured feeds | `/feeds/{concepts,tools,pages}.{json,jsonl}` | schema.org `DefinedTerm` / `SoftwareApplication` records — cheaper than crawling pages |
-| Capability catalog | `/.well-known/ai-catalog.json` | AI Catalog (ARD) 1.0: `did:web:ai-know.org` host identity, `urn:air:` entry identifiers, per-entry trust manifest carrying the sha256 of the file that actually shipped |
+| Capability catalog | `/.well-known/ard.json`, `/.well-known/ai-catalog.json` | The same entries under both names (AI Catalog 0.9, Agentic Resource Discovery): `urn:air:` identifiers, the sha256 of the file that shipped, example queries, and a trust manifest from `did:web:ai-know.org` |
 | Identity | `/.well-known/did.json` | The did:web document the catalog's host identifier resolves to |
 | Skill | `/skills/ai-know-lookup/SKILL.md`, `/.well-known/agent-skills/index.json` | Installable lookup skill, with a digest matching the file |
-| API description | `/openapi.json`, `/.well-known/api-catalog` | The static GET surface described as an API (RFC 9727 linkset) |
+| API | `/api/v1/{concepts,tools,news}/page/<n>.json`, `/api/v1/<collection>/<id>.json`, `/api/v1/sections.json` | Versioned JSON files, 20 records to a page, full text per record |
+| API description | `/developers/`, `/openapi.json`, `/.well-known/api-catalog` | Documentation, typed OpenAPI 3.1, RFC 9727 linkset |
+| SDK and CLI | [`sdk/`](../sdk) | The `ai-know` npm package, which reads the files above |
 | Access and cost | `/auth.md`, `/pricing.md` | Honest answers: no authentication exists, nothing costs anything |
 | Instructions | `/agent-instructions.md` | One page telling an agent how to use the site |
 | Crawl policy | `public/robots.txt` | 25 user-agent groups, all `Allow: /`, each with a `Content-Signal` line; `Sitemap:` and `schemamap:` |
 | Schema feed map | `/schemamap.xml` | NLWeb-style feed discovery |
-| In-page tools | `src/lib/webmcp.ts` | Four WebMCP tools (`count_tokens`, `search_ai_knowledge`, `list_ai_know_sections`, `get_ai_know_page`) registered on `navigator.modelContext` when a host provides it |
+| In-page tools | `src/lib/webmcp.ts` | Four WebMCP tools (`count_tokens`, `search_ai_knowledge`, `list_ai_know_sections`, `get_ai_know_page`) all marked read-only, registered on `document.modelContext` (`navigator.modelContext` only as a fallback) |
 
 Trust pages exist for the same reason: `/about` and `/contact` are real routes,
 and the privacy policy and terms are reachable from the footer of every page.
@@ -86,16 +88,22 @@ These would raise the score by claiming things that are not true. Do not add
 them unless the capability actually ships:
 
 - **A2A agent card** — there is no agent endpoint.
-- **OAuth protected-resource / authorization-server metadata, `WWW-Authenticate`
-  challenges** — nothing on the site is protected. `/auth.md` says so in the
-  structure the spec asks for, which is the honest way to score the check.
-- **MCP server card** — no MCP server exists yet (see below).
+- **OAuth authorization-server metadata, `WWW-Authenticate` challenges** — nothing
+  on the site is protected. `/auth.md` says so. The Vercel build does publish
+  `/.well-known/oauth-protected-resource`, with an empty
+  `bearer_methods_supported`: RFC 9728's own way to say that no token is accepted.
+- **JSON errors in the Pages OpenAPI file** — Pages answers an unknown path with
+  an HTML page, so the Pages build documents exactly that. The Vercel build has
+  typed errors.
 - **NLWeb `/ask`** — no query endpoint.
 - **web-bot-auth signing directory** — no signed requests are issued.
 - **A content licence** — the repository has no `LICENSE` file, so no licence is
   asserted anywhere. Adding one is a decision, not a fix.
 
 ## Not possible on GitHub Pages
+
+All of this is built and tested in the Vercel variant, and waits for the decision to
+move: [`hosting-move.md`](hosting-move.md).
 
 Pages serves static files and cannot set response headers, so these checks are
 unreachable without moving the hosting:
@@ -104,6 +112,8 @@ unreachable without moving the hosting:
 - `Link` headers advertising alternates or the api-catalog
 - Serving markdown to bot user agents, or a `?mode=agent` variant
 - A correct `application/linkset+json` content type on `/.well-known/api-catalog`
+- A markdown body for a 404 (Pages knows one error page, `404.html`)
+- MCP servers, a query API, JSON errors and `RateLimit` headers
 
 Pages does serve `.md` as `text/markdown`, 301s `/path` to `/path/`, and returns
 a real 404 status for unknown paths — the markdown-twin approach was chosen
@@ -113,12 +123,9 @@ because it works within those constraints.
 
 Ranked by what they are worth, highest first.
 
-1. **An MCP server for the site (~29 points).** The single biggest remaining
-   lever, spread across the Usability layer. It needs a runtime host, which
-   Pages is not — a Cloudflare Worker (or similar) at `mcp.ai-know.org`
-   wrapping the existing `/feeds/*.json` would do it, then get advertised in
-   `/.well-known/ai-catalog.json` and `/auth.md`. New surface plus DNS, so it is
-   a deliberate decision, not a build change.
+1. **Decide on the host.** The MCP servers, JSON errors, rate-limit headers and
+   markdown negotiation are ready and need Vercel: [`hosting-move.md`](hosting-move.md).
+   The MCP Registry entries follow the move.
 2. **A Wikipedia article and Wikidata entity (4 points)** for entity linking.
    External publishing; nothing to change here beyond adding `sameAs` links to
    the `Organization` block in `client/index.html` once they exist.

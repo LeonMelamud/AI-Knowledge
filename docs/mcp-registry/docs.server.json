@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "org.ai-know/docs",
+  "title": "Guide to AI Docs",
+  "description": "Search and read the Guide to AI API documentation. Read-only, no key.",
+  "version": "1.0.0",
+  "websiteUrl": "https://ai-know.org/developers/",
+  "icons": [
+    {
+      "src": "https://ai-know.org/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/LeonMelamud/AI-Knowledge",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://ai-know.org/api/mcp/docs"
+    }
+  ]
+}

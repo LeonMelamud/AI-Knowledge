@@ -16,10 +16,13 @@ npm run dev      # vite dev server
 npm run lint     # oxlint
 npm run build    # tsc -b && vite build && postbuild (prerender + agent surface)
 npm run preview  # serve dist/ exactly as GitHub Pages will
+npm test         # node:test: the API function, OpenAPI, catalogs, both build variants
 ```
 
-There is no test suite. `npm run build` is the gate: it type-checks, bundles,
-and then regenerates every derived file. Run it before proposing a change.
+`npm run build` is the gate for content: it type-checks, bundles, and then
+regenerates every derived file. Run it before proposing a change, and run
+`npm test` too when you touch `scripts/`, `server/`, `vercel.json` or a UI string.
+The SDK has its own tests: `cd sdk && npm test`.
 
 ## Layout
 
@@ -29,9 +32,16 @@ client/data/            content — edit here, not in components
   links_{en,he}.yaml      curated tool directory (sections → items)
   news_{en,he}.yaml       AI news digest (weekly, Saturdays, local Hermes cron)
   ui_translations_{en,he}.json   every UI string, both languages
+  developers.json         endpoints and examples of the /developers page
+  server_surface.json     strings only the Vercel build shows (see Two hosts)
+  site_flags.json         sdkOnNpm: set to true once the ai-know package is published
 client/src/             app: pages/, components/, lib/ (data.ts, i18n.tsx, webmcp.ts)
 client/public/          served verbatim: robots.txt, llms.txt, skills/, images/
 client/scripts/         build pipeline (see below)
+client/api/, client/server/   the one Vercel Function: query API and MCP servers
+client/vercel.json      routing, headers and build command for Vercel
+client/test/            node:test, no dependencies
+sdk/                    the ai-know npm package (SDK and CLI)
 .github/workflows/      static.yml deploys on push to main + daily
 ```
 
@@ -47,16 +57,29 @@ client/scripts/         build pipeline (see below)
   browsers replace it on load.
 - `agent-surface.mjs` writes the machine-readable half: markdown twin of every
   page (`/<page>.md`), `llms-full.txt`, JSONL schema.org feeds, `schemamap.xml`,
+  the `/api/v1/` JSON files (`lib/api.mjs`), `/.well-known/ard.json` and
   `/.well-known/ai-catalog.json`, the agent-skills index, `/.well-known/api-catalog`
   and `openapi.json`.
 
 What each generated file is for, what was deliberately left out, and what is
 still worth doing: [`docs/agent-readiness.md`](docs/agent-readiness.md).
 
-**If you add or rename a route, change it in three places**: `client/src/App.tsx`
-(the SPA route), `client/scripts/lib/content.mjs` (title, description, body and
-markdown), and `client/public/llms.txt` (the curated index). The sitemap, feeds
+**If you add or rename a route or a section, change it in four places**:
+`client/src/App.tsx` (the SPA route; sections need none), `client/scripts/lib/content.mjs`
+(title, description, body and markdown), `client/public/llms.txt` (the curated index)
+and the page list in `client/vercel.json` (`npm test` compares it). The sitemap, feeds
 and catalogs follow automatically.
+
+## Two hosts
+
+The live site is on GitHub Pages. The same commit also builds for Vercel, where one
+function adds MCP servers, a query API and content negotiation. `VITE_SERVER_SURFACE=1`,
+set only by the build command in `client/vercel.json`, switches those on
+(`scripts/lib/flags.mjs`, `__SERVER__` in the client).
+
+**Never describe a server feature outside that flag.** On Pages it would be a false claim,
+and `test/surface.test.mjs` fails. Moving the domain is a decision for the owner:
+[`docs/hosting-move.md`](docs/hosting-move.md).
 
 ## Conventions
 
@@ -98,7 +121,7 @@ and catalogs follow automatically.
 
 ## Definition of done
 
-`npm run lint` clean, `npm run build` green, and — for anything touching content
+`npm run lint` clean, `npm run build` green, `npm test` passing, and — for anything touching content
 or the pipeline — `npm run verify:agents`, which checks `dist/` the way a crawler
 or an agent-readiness scanner does: every page has an `<h1>` and real body text,
 its `.md` twin exists with frontmatter, every `<script type="application/ld+json">`
