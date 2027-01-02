@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Navigate, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { findSection, type ConceptItem, type ToolItem } from '../lib/data'
 import { useI18n } from '../lib/i18n'
 import { usePageMeta } from '../lib/usePageMeta'
@@ -11,6 +11,7 @@ import SectionIndex from '../components/SectionIndex'
 import LandingPaths from '../components/LandingPaths'
 import ToolCategoryNav from '../components/ToolCategoryNav'
 import { LANDING_ROUTE } from '../lib/heroes'
+import { NotFound } from './Info'
 
 function ConceptCard({ item, index }: { item: ConceptItem; index: number }) {
   const { t } = useI18n()
@@ -117,9 +118,9 @@ export default function SectionPage() {
   const { lang, t } = useI18n()
   const result = findSection(lang, sectionId)
 
-  usePageMeta(result?.section.title ?? '')
+  usePageMeta(result?.section.title ?? t('notFoundTitle'))
 
-  if (!result) return <Navigate to="/ai-basics" replace />
+  if (!result) return <NotFound />
 
   const railItems = result.section.items.map((item) => ({
     id: slugify(item.name),

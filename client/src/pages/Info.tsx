@@ -111,3 +111,27 @@ export function Contact() {
     </Card>
   )
 }
+
+/** Any address the app has no page for. GitHub Pages serves it with a real 404 status (404.html). */
+export function NotFound() {
+  const { t } = useI18n()
+  usePageMeta(t('notFoundTitle'), t('notFoundText'))
+  return (
+    <Card title={t('notFoundTitle')}>
+      <P>{t('notFoundText')}</P>
+      <P>
+        <Link to="/" className="underline hover:text-ink">
+          {t('notFoundHome')}
+        </Link>
+        {' · '}
+        <Link to="/hot-news" className="underline hover:text-ink">
+          {t('hotNewsTitle')}
+        </Link>
+        {' · '}
+        <Link to="/calculator" className="underline hover:text-ink">
+          {t('tokenCalculator')}
+        </Link>
+      </P>
+    </Card>
+  )
+}

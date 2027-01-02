@@ -5,7 +5,7 @@ import SectionPage from './pages/SectionPage'
 import HotNews from './pages/HotNews'
 import Calculator from './pages/Calculator'
 import { PrivacyPolicy, TermsOfService } from './pages/Legal'
-import { About, Contact } from './pages/Info'
+import { About, Contact, NotFound } from './pages/Info'
 
 export default function App() {
   return (
@@ -22,7 +22,7 @@ export default function App() {
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/:sectionId" element={<SectionPage />} />
-            <Route path="*" element={<Navigate to="/ai-basics" replace />} />
+            <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
       </BrowserRouter>

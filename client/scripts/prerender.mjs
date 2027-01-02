@@ -77,7 +77,7 @@ for (const route of allRoutes) {
 // GitHub Pages serves 404.html with a real 404 status for unknown paths. It has
 // to boot the SPA (deep links depend on it) but it can still say what happened
 // and where to go instead — an agent that lands here gets a usable index rather
-// than a silent redirect to /ai-basics.
+// than a dead end.
 const notFound = render({
   path: '404',
   title: 'Page not found (404)',
