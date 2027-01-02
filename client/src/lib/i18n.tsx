@@ -1,13 +1,14 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 import en from '../../data/ui_translations_en.json'
 import he from '../../data/ui_translations_he.json'
+import server from '../../data/server_surface.json'
 import type { Lang } from './data'
 
 type Translations = Record<string, string | string[]>
 
 const translations: Record<Lang, Translations> = {
-  en: en as Translations,
-  he: he as Translations,
+  en: { ...en, ...(__SERVER__ ? server.ui.en : {}) },
+  he: { ...he, ...(__SERVER__ ? server.ui.he : {}) },
 }
 
 interface I18n {

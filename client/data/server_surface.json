@@ -1,0 +1,78 @@
+{
+  "ui": {
+    "en": {
+      "infoAutoListServer": [
+        "The site runs no analytics, no tracking scripts and no cookies.",
+        "The site is hosted on Vercel. Vercel processes visitors' IP addresses to deliver and protect the site, under its own privacy policy.",
+        "The query API and the MCP server for AI agents keep the caller's IP address in memory for about a minute to apply the request limit. It is not stored and not used for anything else.",
+        "Your language choice is remembered in your browser's local storage; it never leaves your device."
+      ],
+      "devQueryText": "The query endpoints search the same records:",
+      "devErrorsTextServer": "Query endpoints answer errors as JSON with a machine-readable code: BAD_REQUEST, NOT_FOUND, METHOD_NOT_ALLOWED, RATE_LIMITED or INTERNAL_ERROR. For example:",
+      "devVersionTextServer": "Query responses would also carry Deprecation and Sunset headers with that date.",
+      "devLimitsTextServer": "The query endpoints and the MCP server allow 300 requests a minute from one IP address, counted on each server instance. The RateLimit-Policy header states the limit. Over the limit you get HTTP 429 with a Retry-After header.",
+      "devMcpTitle": "MCP server",
+      "devMcpText": "AI agents can use the same content through MCP (Model Context Protocol), over Streamable HTTP and without sign-in. Add this to your client:",
+      "devMcpDocsText": "A second server, https://ai-know.org/api/mcp/docs, answers questions about this API with search_docs and get_doc."
+    },
+    "he": {
+      "infoAutoListServer": [
+        "האתר לא מפעיל אנליטיקה, סקריפטים למעקב או עוגיות.",
+        "האתר מתארח ב-Vercel. ‏Vercel מעבדת כתובות IP של מבקרים כדי להגיש את האתר ולהגן עליו, לפי מדיניות הפרטיות שלה.",
+        "ממשק החיפוש ושרת ה-MCP לסוכני AI מחזיקים את כתובת ה-IP של הפונה בזיכרון כדקה, כדי לאכוף את מגבלת הבקשות. הכתובת לא נשמרת ולא משמשת לשום דבר אחר.",
+        "בחירת השפה שלכם נשמרת באחסון המקומי של הדפדפן ולא יוצאת מהמכשיר."
+      ],
+      "devQueryText": "כתובות החיפוש מחפשות באותן רשומות:",
+      "devErrorsTextServer": "כתובות החיפוש מחזירות שגיאות כ-JSON עם קוד קבוע: BAD_REQUEST, NOT_FOUND, METHOD_NOT_ALLOWED, RATE_LIMITED או INTERNAL_ERROR. לדוגמה:",
+      "devVersionTextServer": "תשובות החיפוש יכללו גם כותרות Deprecation ו-Sunset עם התאריך.",
+      "devLimitsTextServer": "כתובות החיפוש ושרת ה-MCP מאפשרים 300 בקשות בדקה מכתובת IP אחת, בספירה נפרדת בכל עותק של השרת. המגבלה מופיעה בכותרת RateLimit-Policy. מעבר לה מתקבל HTTP 429 עם כותרת Retry-After.",
+      "devMcpTitle": "שרת MCP",
+      "devMcpText": "סוכני AI יכולים להשתמש באותו תוכן דרך MCP ‏(Model Context Protocol), ב-Streamable HTTP ובלי הזדהות. מוסיפים להגדרות הלקוח:",
+      "devMcpDocsText": "שרת שני, https://ai-know.org/api/mcp/docs, עונה על שאלות על ה-API עם search_docs ו-get_doc."
+    }
+  },
+  "queryEndpoints": [
+    {
+      "path": "/api/v1/concepts?q=&section=&limit=&cursor=",
+      "en": "Search the concepts. Same records as the files, up to 50 at a time.",
+      "he": "חיפוש במושגים. אותן רשומות כמו בקבצים, עד 50 בכל פעם."
+    },
+    {
+      "path": "/api/v1/tools?q=&section=&limit=&cursor=",
+      "en": "Search the tools.",
+      "he": "חיפוש בכלים."
+    },
+    {
+      "path": "/api/v1/news?q=&limit=&cursor=",
+      "en": "Search the news digest.",
+      "he": "חיפוש בתקציר החדשות."
+    }
+  ],
+  "mcpTools": [
+    {
+      "name": "search_ai_knowledge",
+      "en": "Find concepts, tools and news by keyword.",
+      "he": "חיפוש מושגים, כלים וחדשות לפי מילת מפתח."
+    },
+    {
+      "name": "get_ai_record",
+      "en": "Read one concept, tool or news item in full.",
+      "he": "קריאת מושג, כלי או ידיעה במלואם."
+    },
+    {
+      "name": "list_ai_sections",
+      "en": "List the concept and tool sections.",
+      "he": "רשימת מקטעי המושגים והכלים."
+    },
+    {
+      "name": "get_site_page",
+      "en": "Read a page of the site as markdown.",
+      "he": "קריאת דף מהאתר כ-Markdown."
+    }
+  ],
+  "examples": {
+    "query": "curl 'https://ai-know.org/api/v1/tools?q=image&limit=5'",
+    "error": "{\n  \"error\": {\n    \"code\": \"NOT_FOUND\",\n    \"message\": \"No concept with the id \\\"nope\\\".\",\n    \"status\": 404,\n    \"hint\": \"List valid ids at https://ai-know.org/api/v1/concepts\",\n    \"documentation\": \"https://ai-know.org/developers/\"\n  }\n}",
+    "mcp": "{\n  \"mcpServers\": {\n    \"ai-know\": { \"type\": \"http\", \"url\": \"https://ai-know.org/api/mcp\" }\n  }\n}"
+  }
+}

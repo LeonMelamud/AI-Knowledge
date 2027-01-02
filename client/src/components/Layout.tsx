@@ -37,6 +37,9 @@ export default function Layout() {
               <Link to="/contact" className="opacity-70 transition-opacity duration-200 hover:opacity-100">
                 {t('contactTitle')}
               </Link>
+              <Link to="/developers" className="opacity-70 transition-opacity duration-200 hover:opacity-100">
+                {t('navDevelopers')}
+              </Link>
               <Link to="/privacy-policy" className="opacity-70 transition-opacity duration-200 hover:opacity-100">
                 {t('privacyPolicy')}
               </Link>

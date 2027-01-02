@@ -113,12 +113,14 @@ function ToolCard({ item, index }: { item: ToolItem; index: number }) {
   )
 }
 
-export default function SectionPage() {
-  const { sectionId = '' } = useParams()
+/** `home`: the landing section rendered at `/`, under the site's own title. */
+export default function SectionPage({ home = false }: { home?: boolean }) {
+  const params = useParams()
+  const sectionId = home ? LANDING_ROUTE : (params.sectionId ?? '')
   const { lang, t } = useI18n()
   const result = findSection(lang, sectionId)
 
-  usePageMeta(result?.section.title ?? t('notFoundTitle'))
+  usePageMeta(home ? '' : (result?.section.title ?? t('notFoundTitle')))
 
   if (!result) return <NotFound />
 

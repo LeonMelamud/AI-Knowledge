@@ -5,13 +5,17 @@ import { readFileSync, existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 import { load } from 'js-yaml'
+import { SERVER } from './flags.mjs'
+import { developersPage } from './developers.mjs'
 
 export const CLIENT_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
-export const DIST = path.join(CLIENT_DIR, 'dist')
-const DATA_DIR = path.join(CLIENT_DIR, 'data')
+export const DIST = process.env.DIST_DIR ?? path.join(CLIENT_DIR, 'dist') // the tests write elsewhere
+export const DATA_DIR = path.join(CLIENT_DIR, 'data')
 
 export const BASE_URL = 'https://ai-know.org/'
 export const SITE_NAME = 'Guide to AI'
+// Keep equal to HOME_TITLE in src/lib/usePageMeta.ts (tested).
+export const HOME_TITLE = 'Guide to AI (ai-know.org): AI Knowledge Base in English and Hebrew'
 export const REPO_URL = 'https://github.com/LeonMelamud/AI-Knowledge'
 export const AUTHOR = 'Leon Melamud'
 const SITE_CARD = 'og-image.png'
@@ -19,11 +23,16 @@ const SITE_CARD = 'og-image.png'
 const TAGLINE =
   'Guide to AI (ai-know.org) is a free, bilingual (English and Hebrew) knowledge base about ' +
   'artificial intelligence: explained concepts, curated tools, a daily news digest and a ' +
-  'browser-side token calculator. It is a static site — no account, no tracking, no paywall.'
+  'browser-side token calculator. There is no account, no tracking and no paywall.'
 
 export const concepts = load(readFileSync(path.join(DATA_DIR, 'concepts_en.yaml'), 'utf8')).concepts
 export const tools = load(readFileSync(path.join(DATA_DIR, 'links_en.yaml'), 'utf8')).tools
 const ui = JSON.parse(readFileSync(path.join(DATA_DIR, 'ui_translations_en.json'), 'utf8'))
+
+// Who hosts the site, and so who sees an IP address, differs per build.
+const hostPrivacy = SERVER
+  ? JSON.parse(readFileSync(path.join(DATA_DIR, 'server_surface.json'), 'utf8')).ui.en.infoAutoListServer
+  : ui.infoAutoList
 
 export const escapeHtml = (s = '') =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -96,6 +105,7 @@ export const siteChrome = (routePath) => ({
       ${list([
         link('/hot-news/', 'Hot News'),
         link('/calculator/', 'Token Calculator'),
+        link('/developers/', `${SITE_NAME} API documentation`),
         link('/about/', 'About'),
         link('/contact/', 'Contact'),
       ])}
@@ -241,7 +251,7 @@ export const SITE_FAQ = [
   {
     question: 'Is it free, and does it require an account?',
     answer:
-      'Yes, everything is free and there is no account, no login and no paywall. The site is fully static, stores nothing server-side and sets no tracking cookies.',
+      'Yes, everything is free and there is no account, no login and no paywall. The site stores nothing about its visitors and sets no cookies.',
   },
   {
     question: 'Who writes and maintains it?',
@@ -250,7 +260,7 @@ export const SITE_FAQ = [
   {
     question: 'How can an AI agent or LLM consume this site?',
     answer:
-      'Start at /llms.txt for the index, or /llms-full.txt for the whole knowledge base as one markdown document. Every page has a markdown twin at the same path with a .md suffix, /schemamap.xml points to schema.org JSON-LD feeds, and /.well-known/ai-catalog.json lists every machine-readable entry point.',
+      'Start at /llms.txt for the index, or /llms-full.txt for the whole knowledge base as one markdown document. Every page has a markdown twin at the same path with a .md suffix, /developers/ documents a free JSON API, /schemamap.xml points to schema.org JSON-LD feeds, and /.well-known/ai-catalog.json lists every machine-readable entry point.',
   },
   {
     question: 'May the content be used to train models or answer questions?',
@@ -266,7 +276,7 @@ export const SITE_FAQ = [
 
 function homeBody() {
   const sections = contentRoutes()
-  return `<h1>${SITE_NAME} — The AI Knowledge Base</h1>
+  return `<h1>${SITE_NAME} (ai-know.org) — The AI Knowledge Base</h1>
     ${p(TAGLINE)}
     ${p(`The guide is organised into ${concepts.length} concept sections (${concepts.reduce((n, s) => n + s.items.length, 0)} explained terms) and ${tools.length} tool sections (${tools.reduce((n, s) => n + s.items.length, 0)} curated tools and resources), plus a daily AI news digest and a token calculator. Every page is available in English and Hebrew; the language is chosen in the interface and remembered locally.`)}
     <h2>Concepts explained</h2>
@@ -277,6 +287,7 @@ function homeBody() {
     ${list([
       `${link('/hot-news/', 'Hot News')} — AI developments, rebuilt daily from publisher feeds`,
       `${link('/calculator/', 'Token Calculator')} — count LLM tokens for any text, computed in your browser`,
+      `${link('/developers/', `${SITE_NAME} API`)} — documentation for developers: free JSON endpoints, no API key`,
       `${link('/about/', 'About')} — who runs this guide and how the content is made`,
       `${link('/contact/', 'Contact')} — how to reach the author or report an error`,
     ])}
@@ -291,7 +302,7 @@ function homeBody() {
 }
 
 function homeMarkdown() {
-  return `# ${SITE_NAME} — The AI Knowledge Base
+  return `# ${SITE_NAME} (ai-know.org) — The AI Knowledge Base
 
 > ${TAGLINE}
 
@@ -309,6 +320,7 @@ ${tools.map((s) => `- [${s.title}](${BASE_URL}${s.id}/) — ${names(s.items, 6)}
 
 - [Hot News](${BASE_URL}hot-news/) — AI developments, rebuilt daily from publisher feeds
 - [Token Calculator](${BASE_URL}calculator/) — count LLM tokens for any text, in the browser
+- [${SITE_NAME} API](${BASE_URL}developers/) — documentation for developers: free JSON endpoints, no API key
 - [About](${BASE_URL}about/) — who runs this guide and how the content is made
 - [Contact](${BASE_URL}contact/) — how to reach the author
 
@@ -391,7 +403,7 @@ Language models bill and truncate by token, not by word: roughly four characters
 
 ## For agents
 
-The page exposes a WebMCP tool, \`count_tokens\`, taking \`{ "text": "…" }\` and returning the token count. It is registered on the live page (see \`client/src/lib/webmcp.ts\` in ${REPO_URL}); there is no server-side API to call.
+The page exposes a WebMCP tool, \`count_tokens\`, taking \`{ "text": "…" }\` and returning the token count. It is registered on the live page (see \`client/src/lib/webmcp.ts\` in ${REPO_URL}); there is no server-side endpoint for counting.
 
 ---
 Site index: ${BASE_URL}llms.txt
@@ -449,6 +461,15 @@ Contact: ${BASE_URL}contact/ · Site index: ${BASE_URL}llms.txt
 `,
   },
   {
+    path: 'developers',
+    title: `${SITE_NAME} API documentation (ai-know.org)`,
+    titleIsFull: true,
+    breadcrumb: 'API documentation',
+    description: ui.devDescription,
+    image: SITE_CARD,
+    ...developersPage({ dataDir: DATA_DIR, ui, baseUrl: BASE_URL, repoUrl: REPO_URL, html: { escapeHtml, p, list, link } }),
+  },
+  {
     path: 'contact',
     title: 'Contact',
     description: `How to reach the maintainer of ${SITE_NAME}: report an error, suggest a tool, or ask a question.`,
@@ -498,7 +519,7 @@ Privacy: ${BASE_URL}privacy-policy/ · Terms: ${BASE_URL}terms-of-service/ · Si
     <h3>${escapeHtml(ui.infoProvidedTitle)}</h3>
     ${list(ui.infoProvidedList.map(escapeHtml))}
     <h3>${escapeHtml(ui.infoAutoTitle)}</h3>
-    ${list(ui.infoAutoList.map(escapeHtml))}
+    ${list(hostPrivacy.map(escapeHtml))}
     <h2>${escapeHtml(ui.howWeUseTitle)}</h2>
     ${list(ui.howWeUseList.map(escapeHtml))}
     <h2>${escapeHtml(ui.contactUsTitle)}</h2>
@@ -520,7 +541,7 @@ ${ui.infoProvidedList.map((i) => `- ${i}`).join('\n')}
 
 ### ${ui.infoAutoTitle}
 
-${ui.infoAutoList.map((i) => `- ${i}`).join('\n')}
+${hostPrivacy.map((i) => `- ${i}`).join('\n')}
 
 ## ${ui.howWeUseTitle}
 
@@ -585,10 +606,10 @@ Site index: ${BASE_URL}llms.txt
 // the empty shell and the site's most-fetched URL stays contentless.
 export const home = {
   path: '',
-  title: `${SITE_NAME} - The AI Knowledge Base`,
+  title: HOME_TITLE,
   titleIsFull: true,
   description:
-    'A comprehensive bilingual guide to artificial intelligence: AI concepts, tools, hot news, token calculator and more. מדריך מקיף לבינה מלאכותית.',
+    'Guide to AI (ai-know.org) is a free AI knowledge base in English and Hebrew: AI concepts explained, curated AI tools, AI news and a token calculator. מדריך לבינה מלאכותית.',
   image: SITE_CARD,
   kind: 'home',
   body: homeBody(),
@@ -632,7 +653,7 @@ const breadcrumb = (route) => ({
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: SITE_NAME, item: BASE_URL },
     ...(route.path
-      ? [{ '@type': 'ListItem', position: 2, name: route.title, item: `${BASE_URL}${route.path}/` }]
+      ? [{ '@type': 'ListItem', position: 2, name: route.breadcrumb ?? route.title, item: `${BASE_URL}${route.path}/` }]
       : []),
   ],
 })
@@ -712,7 +733,7 @@ export function jsonLdFor(route) {
       '@type': 'Service',
       '@id': `${BASE_URL}#service`,
       name: `${SITE_NAME} — AI knowledge base`,
-      serviceType: 'Free AI knowledge base and reference',
+      serviceType: 'AI knowledge base',
       description: `Explanations of ${stats.concepts} artificial-intelligence concepts, a curated directory of ${stats.tools} AI tools, a daily AI news digest and a browser-side LLM token calculator. Bilingual (English and Hebrew), no account, no tracking.`,
       provider: { '@id': `${BASE_URL}#organization` },
       areaServed: 'Worldwide',
@@ -724,9 +745,22 @@ export function jsonLdFor(route) {
         price: '0',
         priceCurrency: 'USD',
         availability: 'https://schema.org/InStock',
-        description: 'Free to read, quote and crawl. No account, no paid tier, no rate limit.',
+        description: 'Free to read, quote and crawl. No account and no paid tier.',
         url: `${BASE_URL}pricing.md`,
       },
+    })
+  }
+
+  if (route.path === 'developers') {
+    graph.push({
+      '@type': 'WebAPI',
+      '@id': `${url}#api`,
+      name: `${SITE_NAME} API`,
+      description: route.description,
+      url,
+      documentation: url,
+      provider: { '@id': `${BASE_URL}#organization` },
+      isAccessibleForFree: true,
     })
   }
 

@@ -3,7 +3,7 @@
   "name": "ai-know",
   "displayName": "Guide to AI (ai-know.org)",
   "version": "1.0.0",
-  "description": "Look up plain-language definitions of AI concepts, curated AI tools by category, and a daily AI news digest from ai-know.org — a free, static, bilingual (English/Hebrew) knowledge base. Read-only: unauthenticated HTTP GET, no API key, no rate limits.",
+  "description": "Look up plain-language definitions of AI concepts, curated AI tools by category, and a daily AI news digest from ai-know.org — a free, bilingual (English/Hebrew) knowledge base. Read-only: unauthenticated HTTP GET, no API key.",
   "homepage": "https://ai-know.org/",
   "repository": {
     "type": "git",
@@ -30,7 +30,7 @@
     }
   ],
   "resources": {
-    "catalog": "https://ai-know.org/.well-known/ai-catalog.json",
+    "catalog": "https://ai-know.org/.well-known/ard.json",
     "llmsTxt": "https://ai-know.org/llms.txt",
     "llmsFullTxt": "https://ai-know.org/llms-full.txt",
     "openapi": "https://ai-know.org/openapi.json",

@@ -88,48 +88,40 @@ for (const slug of ['index', ...slugs]) {
 }
 console.log(`  ${slugs.length + 1} twins present, each with frontmatter and an H1`)
 
-console.log('\n== AI catalog (ARD 1.0) conformance ==')
+console.log('\n== catalog (ard.json and ai-catalog.json) ==')
 {
-  const cat = JSON.parse(readFileSync(path.join(DIST, '.well-known/ai-catalog.json'), 'utf8'))
-  if (cat.specVersion !== '1.0') bad(`ai-catalog specVersion is ${cat.specVersion}, expected 1.0`)
+  const read = (f) => JSON.parse(readFileSync(path.join(DIST, '.well-known', f), 'utf8'))
+  const cat = read('ai-catalog.json')
+  const ard = read('ard.json')
+  if (cat.specVersion !== '0.9') bad(`ai-catalog specVersion is ${cat.specVersion}, expected 0.9`)
   if (cat.host?.identifier !== `did:web:${DOMAIN}`) bad(`host.identifier is ${cat.host?.identifier}`)
+  if (ard.entries.map((e) => e.identifier).join() !== cat.entries.map((e) => e.identifier).join()) bad('ard.json and ai-catalog.json list different entries')
   const urn = new RegExp(`^urn:air:${DOMAIN.replace('.', '\\.')}:[a-z]+:[a-z0-9-]+$`)
-  let trusted = 0
+  let checked = 0
   for (const [i, e] of cat.entries.entries()) {
     if (!urn.test(e.identifier || '')) bad(`entry[${i}] identifier is not a domain-anchored urn:air: ${e.identifier}`)
     if (!e.displayName) bad(`entry[${i}] has no displayName`)
     if (!/^[a-z]+\/[a-zA-Z0-9.+-]+$/.test(e.type || '')) bad(`entry[${i}] type is not a media type: ${e.type}`)
     if (!!e.url === !!e.data) bad(`entry[${i}] must have exactly one of url/data`)
-    if (e.trustManifest?.identity) trusted++
-    if (e.trustManifest?.identity && e.trustManifest.identity !== e.identifier) {
-      bad(`entry[${i}] trustManifest.identity does not match its identifier`)
-    }
-  }
-  console.log(`  specVersion ${cat.specVersion}, host ${cat.host.identifier}, ${cat.entries.length} entries, ${trusted} with a trustManifest`)
-
-  const did = JSON.parse(readFileSync(path.join(DIST, '.well-known/did.json'), 'utf8'))
-  if (did.id !== `did:web:${DOMAIN}`) bad(`did.json id is ${did.id}`)
-
-  // A provenance digest that no longer matches its file is worse than no digest.
-  let checked = 0
-  for (const e of cat.entries) {
-    const digest = e.trustManifest?.provenance?.[0]?.sourceDigest
-    if (!digest || !e.url?.startsWith(BASE_URL)) continue
+    if (!(e.representativeQueries?.length >= 2 && e.representativeQueries.length <= 5)) bad(`entry[${i}] needs 2 to 5 representativeQueries`)
+    if (e.trustManifests?.[0]?.contributor !== `did:web:${DOMAIN}`) bad(`entry[${i}] has no manifest from did:web:${DOMAIN}`)
+    if (ard.entries[i].trustManifest?.identity !== `https://${DOMAIN}`) bad(`ard.json entry[${i}] trustManifest.identity is not https://${DOMAIN}`)
+    if (!e.url.startsWith(BASE_URL)) continue
     const rel = e.url.slice(BASE_URL.length)
     const p = path.join(DIST, rel)
-    if (!existsSync(p)) {
-      bad(`catalog entry points at a missing file: ${rel}`)
-      continue
-    }
-    const actual = `sha256:${createHash('sha256').update(readFileSync(p)).digest('hex')}`
-    if (actual !== digest) bad(`digest mismatch for ${rel}`)
+    // A digest that no longer matches its file is worse than no digest.
+    if (!existsSync(p)) bad(`catalog entry points at a missing file: ${rel}`)
+    else if (`sha256:${createHash('sha256').update(readFileSync(p)).digest('hex')}` !== e.digest) bad(`digest mismatch for ${rel}`)
     else checked++
   }
-  console.log(`  ${checked} entry digests match the shipped files`)
+  console.log(`  specVersion ${cat.specVersion}, host ${cat.host.identifier}, ${cat.entries.length} entries, ${checked} digests match the shipped files`)
+
+  const did = read('did.json')
+  if (did.id !== `did:web:${DOMAIN}`) bad(`did.json id is ${did.id}`)
 }
 
 console.log('\n== machine-readable files ==')
-for (const f of ['.well-known/ai-catalog.json', '.well-known/agent-skills/index.json', '.well-known/api-catalog', 'openapi.json']) {
+for (const f of ['.well-known/ard.json', '.well-known/ai-catalog.json', '.well-known/agent-skills/index.json', '.well-known/api-catalog', 'openapi.json']) {
   const p = path.join(DIST, f)
   if (!existsSync(p)) {
     bad(`missing ${f}`)
@@ -169,19 +161,23 @@ for (const f of ['feeds/concepts.jsonl', 'feeds/tools.jsonl', 'feeds/pages.jsonl
   else console.log(`  ${f.padEnd(38)} ${lines.length} objects, all parse`)
 }
 
-console.log('\n== OpenAPI coverage ==')
-{
-  const oas = JSON.parse(readFileSync(path.join(DIST, 'openapi.json'), 'utf8'))
-  const ops = Object.values(oas.paths).map((p) => p.get)
-  const withJson = ops.filter((o) => o.responses['200']?.content?.['application/json']).length
-  const typed = ops.filter((o) => {
-    const s = o.responses['200']?.content?.['application/json']?.schema
-    return s && (s.$ref || s.items?.$ref)
-  }).length
-  const pct = Math.round((withJson / ops.length) * 100)
-  console.log(`  ${ops.length} operations, ${withJson} application/json (${pct}%), ${typed} with a $ref schema, ${Object.keys(oas.components.schemas).length} component schemas`)
-  // Scanners want a majority of documented responses to be typed JSON.
-  if (pct < 61) bad(`only ${pct}% of operations return application/json (target >60%)`)
+console.log('\n== API v1 files ==')
+for (const name of ['concepts', 'tools', 'news']) {
+  // Walk the collection the way a client does: follow pagination.next to the end.
+  let next = `${BASE_URL}api/v1/${name}/page/1.json`
+  let seen = 0
+  let total = 0
+  while (next) {
+    const page = JSON.parse(readFileSync(path.join(DIST, next.slice(BASE_URL.length)), 'utf8'))
+    for (const record of page.data) {
+      if (!existsSync(path.join(DIST, record.recordUrl.slice(BASE_URL.length)))) bad(`${name}: no file for ${record.recordUrl}`)
+    }
+    seen += page.data.length
+    total = page.pagination.total
+    next = page.pagination.next
+  }
+  if (!seen || seen !== total) bad(`${name}: pages hold ${seen} records, pagination.total says ${total}`)
+  console.log(`  ${name.padEnd(10)} ${seen} records`)
 }
 
 console.log('\n== structure and annotations ==')
@@ -206,8 +202,11 @@ console.log('\n== structure and annotations ==')
 
   const bundles = readdirSync(path.join(DIST, 'assets')).filter((f) => f.endsWith('.js'))
   const entry = bundles.find((f) => readFileSync(path.join(DIST, 'assets', f), 'utf8').includes('modelContext'))
-  if (!entry) bad('no bundle references navigator.modelContext (WebMCP tools lost?)')
-  else console.log(`  WebMCP registration found in assets/${entry}`)
+  const code = entry ? readFileSync(path.join(DIST, 'assets', entry), 'utf8') : ''
+  const hints = (code.match(/readOnlyHint:(?:!0|true)/g) ?? []).length
+  if (!code.includes('document.modelContext.registerTool')) bad('no bundle calls document.modelContext.registerTool (WebMCP tools lost?)')
+  else if (hints !== 4) bad(`${hints} of 4 WebMCP tools declare readOnlyHint`)
+  else console.log(`  WebMCP: assets/${entry} registers on document.modelContext, ${hints} tools with readOnlyHint`)
   if (!readFileSync(path.join(DIST, 'calculator/index.html'), 'utf8').includes('toolname="count_tokens"')) {
     bad('prerendered calculator form has no toolname annotation')
   } else console.log('  prerendered calculator form carries toolname/tooldescription')

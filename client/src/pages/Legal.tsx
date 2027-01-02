@@ -38,7 +38,8 @@ export function PrivacyPolicy() {
         <h3 className="text-base font-medium text-ink">{t('infoProvidedTitle')}</h3>
         <List items={tList('infoProvidedList')} />
         <h3 className="text-base font-medium text-ink">{t('infoAutoTitle')}</h3>
-        <List items={tList('infoAutoList')} />
+        {/* The host differs per build: see scripts/lib/flags.mjs. */}
+        <List items={tList(__SERVER__ ? 'infoAutoListServer' : 'infoAutoList')} />
       </Section>
       <Section title={t('howWeUseTitle')}>
         <List items={tList('howWeUseList')} />

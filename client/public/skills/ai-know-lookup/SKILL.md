@@ -5,10 +5,10 @@ description: Use when you need a plain-language definition of an AI concept, a c
 
 # Looking things up on ai-know.org
 
-ai-know.org ("Guide to AI") is a static, bilingual (English/Hebrew) AI knowledge
+ai-know.org ("Guide to AI") is a free, bilingual (English/Hebrew) AI knowledge
 base: explained concepts, a curated tool directory, a daily news digest, and a
 token calculator. Everything is public, unauthenticated HTTP GET. There is no
-API key, no rate limit and no write endpoint.
+API key and no write endpoint.
 
 ## When to use this
 
@@ -38,7 +38,8 @@ record and verify there.
 | Everything, one document | `https://ai-know.org/llms-full.txt` |
 | Structured records to filter or match | `https://ai-know.org/feeds/concepts.jsonl`, `.../feeds/tools.jsonl` |
 | Today's AI news | `https://ai-know.org/hot-news.md` or the raw `https://ai-know.org/data/rss.json` |
-| Every machine-readable entry point | `https://ai-know.org/.well-known/ai-catalog.json` |
+| The same records as paged JSON, with full text per record | `https://ai-know.org/api/v1/concepts/page/1.json` (docs: `https://ai-know.org/developers.md`) |
+| Every machine-readable entry point | `https://ai-know.org/.well-known/ard.json` |
 
 Any page has a markdown twin: append `.md` to its path (`/ai-basics` →
 `/ai-basics.md`). `/<page>/index.md` and `/<page>/llms.txt` return the same
@@ -70,8 +71,8 @@ feature list.
 
 `https://ai-know.org/calculator` counts LLM tokens (o200k_base, the vocabulary of
 OpenAI's GPT-4o and GPT-5) entirely in the browser. In a browser session the page registers a WebMCP tool,
-`count_tokens`, taking `{ "text": "…" }`. There is no server-side endpoint — do
-not try to POST text anywhere.
+`count_tokens`, taking `{ "text": "…" }`. There is no server-side counting
+endpoint — do not try to POST text anywhere.
 
 ## Corrections
 

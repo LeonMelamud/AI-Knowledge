@@ -1,8 +1,8 @@
-# Guide to AI — The AI Knowledge Base
+# Guide to AI (ai-know.org) — The AI Knowledge Base
 
 > A bilingual (English / Hebrew) knowledge base covering artificial-intelligence
-> concepts, tools, news, and a browser-side token calculator. Static site, no
-> tracking, no account required, no rate limits.
+> concepts, tools, news, and a browser-side token calculator. Free, no
+> tracking, no account required, no API key.
 
 ## When to use this site
 
@@ -47,6 +47,13 @@ rather than prose to read.
 - [Hot News](https://ai-know.org/hot-news): recent developments in AI, refreshed daily
 - [Token Calculator](https://ai-know.org/calculator): count LLM tokens for any text, computed in the browser
 
+## Guide to AI API
+
+- [API documentation for developers](https://ai-know.org/developers/): free, versioned JSON endpoints for concepts, tools and news; quickstart, pagination, errors, versions
+- [OpenAPI description](https://ai-know.org/openapi.json): the same endpoints, typed
+- [Concepts, page 1](https://ai-know.org/api/v1/concepts/page/1.json): JSON records; follow `pagination.next`
+- [JavaScript SDK and command line](https://github.com/LeonMelamud/AI-Knowledge/tree/main/sdk): source, no dependencies
+
 ## Machine-readable
 
 - [Full knowledge base in one document](https://ai-know.org/llms-full.txt): every page, concatenated markdown
@@ -55,11 +62,10 @@ rather than prose to read.
 - [Tools feed](https://ai-know.org/feeds/tools.jsonl): schema.org `SoftwareApplication`, one JSON object per line
 - [Pages feed](https://ai-know.org/feeds/pages.jsonl): each page as a schema.org graph
 - [News snapshot](https://ai-know.org/data/rss.json): the raw publisher-feed data behind Hot News
-- [Capability catalog](https://ai-know.org/.well-known/ai-catalog.json): every machine-readable entry point on the site
+- [Capability catalog](https://ai-know.org/.well-known/ard.json): every machine-readable entry point on the site
 - [Instructions for AI agents](https://ai-know.org/agent-instructions.md): when to use this site, when not to, and which artifact to fetch
 - [Agent skill](https://ai-know.org/skills/ai-know-lookup/SKILL.md): how to look something up here and cite it
 - [Authentication policy](https://ai-know.org/auth.md) and [pricing policy](https://ai-know.org/pricing.md): there is no authentication and nothing costs anything
-- [OpenAPI description](https://ai-know.org/openapi.json): the read-only GET endpoints
 - [Schema feed map](https://ai-know.org/schemamap.xml): NLWeb-style map of the JSON-LD feeds
 - [Sitemap](https://ai-know.org/sitemap.xml): every canonical page URL
 
@@ -80,7 +86,7 @@ Every page is available in English and Hebrew; language is selected in the
 interface and stored locally. The markdown twins and text indexes are English.
 Content is authored as structured YAML and rendered as sections of items, each
 with a short description and, where relevant, expanded detail and common
-questions. There is no server-side API and no write endpoint — every URL above
-is an unauthenticated HTTP GET of a static file. The token calculator runs in
+questions. There is no write endpoint — every URL above is an
+unauthenticated HTTP GET. The token calculator runs in
 the browser and additionally registers itself as a WebMCP tool (`count_tokens`)
 for agents driving a real browser session.

@@ -1,0 +1,51 @@
+{
+  "endpoints": [
+    {
+      "path": "/api/v1/concepts/page/{page}.json",
+      "en": "AI concepts, 20 to a page: name, one-line summary, section and page to cite.",
+      "he": "מושגים בבינה מלאכותית, 20 בכל עמוד: שם, תקציר בשורה אחת, מקטע ודף לציטוט."
+    },
+    {
+      "path": "/api/v1/concepts/{id}.json",
+      "en": "One concept in full: explanation, common questions, related concepts, code example.",
+      "he": "מושג אחד במלואו: הסבר, שאלות נפוצות, מושגים קשורים ודוגמת קוד."
+    },
+    {
+      "path": "/api/v1/tools/page/{page}.json",
+      "en": "Curated AI tools, 20 to a page: vendor, website and what the tool is for.",
+      "he": "כלי AI נבחרים, 20 בכל עמוד: היצרן, האתר ומה הכלי עושה."
+    },
+    {
+      "path": "/api/v1/tools/{id}.json",
+      "en": "One tool in full.",
+      "he": "כלי אחד במלואו."
+    },
+    {
+      "path": "/api/v1/news/page/{page}.json",
+      "en": "The AI news digest of the last six months, newest first, with source links.",
+      "he": "תקציר חדשות ה-AI של ששת החודשים האחרונים, מהחדש לישן, עם קישורים למקורות."
+    },
+    {
+      "path": "/api/v1/news/{id}.json",
+      "en": "One news item in full.",
+      "he": "ידיעה אחת במלואה."
+    },
+    {
+      "path": "/api/v1/sections.json",
+      "en": "Every concept and tool section with its item count.",
+      "he": "כל מקטעי המושגים והכלים, עם מספר הפריטים בכל אחד."
+    },
+    {
+      "path": "/{page}.md",
+      "en": "Any page of the site as markdown.",
+      "he": "כל דף באתר כ-Markdown."
+    }
+  ],
+  "examples": {
+    "curl": "curl https://ai-know.org/api/v1/concepts/page/1.json",
+    "response": "{\n  \"data\": [\n    {\n      \"id\": \"artificial-intelligence-ai\",\n      \"type\": \"concept\",\n      \"name\": \"Artificial Intelligence (AI)\",\n      \"summary\": \"A field of computer science focused on…\",\n      \"section\": { \"id\": \"ai-basics\", \"title\": \"Fundamentals of Artificial Intelligence\" },\n      \"url\": \"https://ai-know.org/ai-basics/#artificial-intelligence-ai\",\n      \"recordUrl\": \"https://ai-know.org/api/v1/concepts/artificial-intelligence-ai.json\"\n    }\n  ],\n  \"pagination\": {\n    \"page\": 1, \"pageSize\": 20, \"total\": 61, \"totalPages\": 4,\n    \"hasNext\": true, \"nextCursor\": \"2\",\n    \"next\": \"https://ai-know.org/api/v1/concepts/page/2.json\"\n  }\n}",
+    "javascript": "// Every concept, following pagination.next\nlet url = 'https://ai-know.org/api/v1/concepts/page/1.json'\nwhile (url) {\n  const response = await fetch(url)\n  if (!response.ok) throw new Error(`HTTP ${response.status}`)\n  const { data, pagination } = await response.json()\n  for (const concept of data) console.log(concept.name, concept.url)\n  url = pagination.next\n}",
+    "sdk": "import { AiKnow } from 'ai-know'\n\nconst aiKnow = new AiKnow()\nfor (const tool of await aiKnow.search('image', { collection: 'tools' })) {\n  console.log(tool.name, tool.website)\n}",
+    "cli": "npx ai-know search \"retrieval augmented generation\"\nnpx ai-know concept transfer-learning\nnpx ai-know news --limit 5"
+  }
+}

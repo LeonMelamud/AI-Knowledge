@@ -2,14 +2,14 @@ import { Link } from 'react-router-dom'
 import { useI18n } from '../lib/i18n'
 import { usePageMeta } from '../lib/usePageMeta'
 
-const REPO = 'https://github.com/LeonMelamud/AI-Knowledge'
+export const REPO = 'https://github.com/LeonMelamud/AI-Knowledge'
 const LINKEDIN = 'https://www.linkedin.com/in/leon-melamud'
 
-const P = ({ children }: { children: React.ReactNode }) => (
+export const P = ({ children }: { children: React.ReactNode }) => (
   <p className="text-sm leading-relaxed text-ink-muted">{children}</p>
 )
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+export function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="space-y-2">
       <h2 className="text-lg font-semibold text-ink">{title}</h2>
@@ -28,13 +28,13 @@ function List({ items }: { items: string[] }) {
   )
 }
 
-const External = ({ href, children }: { href: string; children: React.ReactNode }) => (
+export const External = ({ href, children }: { href: string; children: React.ReactNode }) => (
   <a href={href} target="_blank" rel="noreferrer" className="underline hover:text-ink">
     {children}
   </a>
 )
 
-function Card({ title, children }: { title: string; children: React.ReactNode }) {
+export function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="mx-auto max-w-3xl space-y-6 border border-hairline bg-surface-raised p-8">
       <h1 className="text-2xl font-bold text-ink">{title}</h1>
