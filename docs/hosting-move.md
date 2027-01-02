@@ -1,7 +1,8 @@
 # Moving ai-know.org from GitHub Pages to Vercel
 
-Prepared Jan 2, 2027. Nothing here has been done: the site is on GitHub Pages and stays
-there until Leon decides. The repository already builds for both hosts.
+Leon decided on the move on Jan 2, 2027. Done that day: step 1 (project `ai-know` in the Pro
+team `leons-projects-b3c8097b`; every check in step 1 passed on a preview address). The
+domain still points at GitHub Pages. The repository builds for both hosts.
 
 ## What the move adds
 
@@ -62,33 +63,17 @@ a local machine, so check the `/api/v1/…` lines with care.
 
 ## 2. Move the deployment to GitHub Actions
 
-Everything that updates the site pushes to `main` or relies on the daily 06:00 UTC run of
-`static.yml`, so keep that workflow in charge and add a second job to it. Add three
-repository secrets: `VERCEL_TOKEN` (vercel.com/account/tokens), and `VERCEL_ORG_ID` and
-`VERCEL_PROJECT_ID` from `client/.vercel/project.json`.
+The `deploy-vercel` job is in `.github/workflows/static.yml` and does nothing until the
+repository variable `VERCEL_PROJECT_ID` exists. Create a token at vercel.com/account/tokens
+(scope: leon's projects), then:
 
-```yaml
-  deploy-vercel:
-    runs-on: ubuntu-latest
-    env:
-      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version: "24"
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: pip install --quiet pyyaml && python client/scripts/validate-content.py
-      - working-directory: client
-        run: |
-          npx vercel@latest pull --yes --environment=production
-          npx vercel@latest build --prod
-          npx vercel@latest deploy --prebuilt --prod
+```bash
+gh secret set VERCEL_TOKEN -R LeonMelamud/AI-Knowledge      # paste the token when asked
+gh variable set VERCEL_ORG_ID -R LeonMelamud/AI-Knowledge --body team_0JyHsZdQOGGpIrYGQqKicxX2
+gh variable set VERCEL_PROJECT_ID -R LeonMelamud/AI-Knowledge --body prj_zXMOqcWlE0H5CQAMUoTyYSNSaxoS
 ```
+
+To stop Vercel deploys, delete the `VERCEL_PROJECT_ID` variable.
 
 `vercel build` runs the headline and news image fetches itself. Git deployments are off in
 `vercel.json`, so connecting the repository to the project would not deploy twice.
@@ -96,6 +81,9 @@ repository secrets: `VERCEL_TOKEN` (vercel.com/account/tokens), and `VERCEL_ORG_
 Keep the Pages job. While both run, going back is a DNS change and nothing else.
 
 ## 3. Move the domain
+
+Done on Jan 2, 2027: both names are attached to the project, and `www` redirects to the apex.
+Only the DNS change below is left.
 
 ```bash
 vercel domains add ai-know.org ai-know
@@ -109,7 +97,7 @@ At Namecheap, change only the apex:
 
 | Record | Today | After |
 | --- | --- | --- |
-| `@` A | 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153 | the one address Vercel prints |
+| `@` A | 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153 | two A records: 216.150.1.1 and 216.150.16.1 (printed by Vercel on Jan 2, 2027) |
 | `www` CNAME | `ai-know.org` | no change, or the CNAME Vercel prints |
 | `qr` CNAME | `leonmelamud.github.io` | **no change** |
 | `@` MX and TXT (mail forwarding, SPF) | five `eforward` hosts | **no change** |
