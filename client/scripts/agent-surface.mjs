@@ -252,10 +252,10 @@ json('.well-known/api-catalog', {
   linkset: [
     {
       anchor: `${BASE_URL}.well-known/api-catalog`,
-      item: [{ href: `${BASE_URL}developers/`, title: `${SITE_NAME} API` }],
+      item: [{ href: `${BASE_URL}openapi.json`, type: 'application/vnd.oai.openapi+json' }],
     },
     {
-      anchor: `${BASE_URL}developers/`,
+      anchor: `${BASE_URL}openapi.json`,
       'service-desc': [{ href: `${BASE_URL}openapi.json`, type: 'application/vnd.oai.openapi+json' }],
       'service-doc': [
         { href: `${BASE_URL}developers/`, type: 'text/html' },

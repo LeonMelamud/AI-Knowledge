@@ -202,6 +202,12 @@ console.log('\n== structure and annotations ==')
 
   const bundles = readdirSync(path.join(DIST, 'assets')).filter((f) => f.endsWith('.js'))
   const entry = bundles.find((f) => readFileSync(path.join(DIST, 'assets', f), 'utf8').includes('modelContext'))
+  // The server strings are dropped by a build-time constant; make sure the bundler did it.
+  if (process.env.VITE_SERVER_SURFACE !== '1') {
+    for (const f of bundles) {
+      if (/ai-know\.org\/api\/mcp|RATE_LIMITED|devMcpTitle:/.test(readFileSync(path.join(DIST, 'assets', f), 'utf8'))) bad(`assets/${f} names server-only features in a static build`)
+    }
+  }
   const code = entry ? readFileSync(path.join(DIST, 'assets', entry), 'utf8') : ''
   const hints = (code.match(/readOnlyHint:(?:!0|true)/g) ?? []).length
   if (!code.includes('document.modelContext.registerTool')) bad('no bundle calls document.modelContext.registerTool (WebMCP tools lost?)')
