@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { formatTimestamp } from '../lib/format'
 import { useI18n } from '../lib/i18n'
 
 interface RSSItem {
@@ -10,7 +11,7 @@ interface RSSItem {
 
 /** RSS is fetched at build time by scripts/fetch-rss.mjs into public/data/rss.json (GitHub Pages has no server). */
 export default function RSSFeed() {
-  const { t } = useI18n()
+  const { lang, t } = useI18n()
   const [items, setItems] = useState<RSSItem[]>([])
 
   useEffect(() => {
@@ -33,16 +34,22 @@ export default function RSSFeed() {
       </h2>
       {/* The headlines are English publisher copy whatever the page language. */}
       <ul className="mt-4 space-y-2" dir="ltr">
-        {items.map((item) => (
-          <li key={item.link} className="text-sm">
-            <a href={item.link} target="_blank" rel="noreferrer" className="font-medium text-ink transition-colors duration-150 hover:text-ink">
-              {item.title}
-            </a>
-            <span className="ms-2 whitespace-nowrap text-xs text-ink-muted">
-              {[item.source, item.pubDate && new Date(item.pubDate).toLocaleDateString()].filter(Boolean).join(' · ')}
-            </span>
-          </li>
-        ))}
+        {items.map((item) => {
+          const date = formatTimestamp(item.pubDate, lang)
+          return (
+            <li key={item.link} className="text-sm">
+              <a href={item.link} target="_blank" rel="noreferrer" className="font-medium text-ink transition-colors duration-150 hover:text-ink">
+                {item.title}
+              </a>
+              <span className="ms-2 whitespace-nowrap text-xs text-ink-muted">
+                {item.source}
+                {item.source && date && ' · '}
+                {/* dir=auto isolates a Hebrew date inside this left-to-right list. */}
+                {date && <bdi dir="auto">{date}</bdi>}
+              </span>
+            </li>
+          )
+        })}
       </ul>
     </section>
   )

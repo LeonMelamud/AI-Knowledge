@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { getNewsWithFallback, latestNewsDate, type NewsSection, type NewsTopic } from '../lib/data'
+import { getNewsWithFallback, latestNewsDate, type Lang, type NewsSection, type NewsTopic } from '../lib/data'
 import { fill, formatDay } from '../lib/format'
 import { useI18n } from '../lib/i18n'
 import { usePageMeta } from '../lib/usePageMeta'
@@ -23,16 +23,9 @@ const CATEGORIES: { match: RegExp; img: string }[] = [
   { match: /compan|industry|business|חברות|תעשי|עסק/i, img: 'industry.jpg' },
 ]
 
-function SectionBanner({ section, locale }: { section: NewsSection; locale: string }) {
+function SectionBanner({ section, lang }: { section: NewsSection; lang: Lang }) {
   const img = CATEGORIES.find((c) => c.match.test(section.section))?.img ?? 'default.jpg'
-  const date =
-    section.date &&
-    new Date(`${section.date}T00:00:00Z`).toLocaleDateString(locale, {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-      timeZone: 'UTC',
-    })
+  const date = section.date && formatDay(section.date, lang)
 
   return (
     <div className="relative h-40 overflow-hidden sm:h-44">
@@ -57,10 +50,10 @@ function storyImage(topic: NewsTopic, manifest: ImageManifest) {
   return topic.links?.map((l) => manifest[l.url]).find(Boolean) ?? null
 }
 
-function NewsSectionBlock({ section, locale, manifest }: { section: NewsSection; locale: string; manifest: ImageManifest }) {
+function NewsSectionBlock({ section, lang, manifest }: { section: NewsSection; lang: Lang; manifest: ImageManifest }) {
   return (
     <section>
-      <SectionBanner section={section} locale={locale} />
+      <SectionBanner section={section} lang={lang} />
       <div className="mt-4 space-y-4">
         {section.topics.map((topic) => {
           const auto = storyImage(topic, manifest)
@@ -120,7 +113,6 @@ function NewsSectionBlock({ section, locale, manifest }: { section: NewsSection;
 export default function HotNews() {
   const { lang, t } = useI18n()
   const { sections, extraEnglish } = getNewsWithFallback(lang)
-  const locale = lang === 'he' ? 'he-IL' : 'en-US'
   const [manifest, setManifest] = useState<ImageManifest>({})
 
   useEffect(() => {
@@ -153,7 +145,7 @@ export default function HotNews() {
         <RSSFeed />
 
         {sections.map((section, i) => (
-          <NewsSectionBlock key={`${section.section}-${i}`} section={section} locale={locale} manifest={manifest} />
+          <NewsSectionBlock key={`${section.section}-${i}`} section={section} lang={lang} manifest={manifest} />
         ))}
 
         {extraEnglish.length > 0 && (
@@ -164,7 +156,7 @@ export default function HotNews() {
                 <NewsSectionBlock
                   key={`en-${section.section}-${i}`}
                   section={section}
-                  locale="en-US"
+                  lang="en"
                   manifest={manifest}
                 />
               ))}

@@ -17,3 +17,13 @@ export const formatDay = (isoDay: string, lang: Lang): string =>
     day: 'numeric',
     timeZone: 'UTC',
   })
+
+/**
+ * The same long form for a publisher feed timestamp (RFC 822 or ISO 8601), in the
+ * visitor's own time zone. Empty when the feed sent something unparseable.
+ */
+export const formatTimestamp = (timestamp: string | undefined, lang: Lang): string => {
+  const date = new Date(timestamp ?? '')
+  if (Number.isNaN(date.getTime())) return ''
+  return date.toLocaleDateString(localeOf(lang), { year: 'numeric', month: 'long', day: 'numeric' })
+}
