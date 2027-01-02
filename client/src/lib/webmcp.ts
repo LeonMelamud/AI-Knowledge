@@ -3,9 +3,10 @@
 // scraping the DOM and clicking. No-ops in browsers without an agent host, so
 // this costs nothing at runtime beyond a feature check.
 //
-// Spec is still moving: some hosts expose navigator.modelContext.registerTool(),
-// others a single provideContext({ tools }), and some attach it to document.
-// All four shapes are tried and none is required.
+// document.modelContext is the entry point browsers ship today. navigator.modelContext is
+// its deprecated alias and is tried only when the first one is missing. The draft
+// specification has since renamed the API to window.toolManager with another tool shape:
+// add it when a browser ships it.
 import { getConcepts, getTools } from './data'
 import { ENCODING, loadEncoder } from './tokens'
 
@@ -24,13 +25,12 @@ type ToolDescriptor = {
   name: string
   description: string
   inputSchema: Record<string, unknown>
+  /** Every tool here only reads, so an agent may call it without asking first. */
+  annotations: { readOnlyHint: true }
   execute: (args: Record<string, unknown>) => Promise<ToolResult>
 }
 
-type ModelContextHost = {
-  registerTool?: (tool: ToolDescriptor) => unknown
-  provideContext?: (context: { tools: ToolDescriptor[] }) => unknown
-}
+type ModelContextHost = { registerTool: (tool: ToolDescriptor) => unknown }
 
 const reply = (value: unknown): ToolResult => ({
   content: [{ type: 'text', text: typeof value === 'string' ? value : JSON.stringify(value, null, 2) }],
@@ -46,6 +46,7 @@ const TOOLS: ToolDescriptor[] = [
       properties: { text: { type: 'string', description: 'The text whose tokens should be counted.' } },
       required: ['text'],
     },
+    annotations: { readOnlyHint: true },
     async execute({ text }) {
       const value = String(text ?? '')
       const encode = await loadEncoder()
@@ -64,6 +65,7 @@ const TOOLS: ToolDescriptor[] = [
       },
       required: ['query'],
     },
+    annotations: { readOnlyHint: true },
     async execute({ query, limit }) {
       const q = String(query ?? '').toLowerCase().trim()
       if (!q) return reply('Provide a query, for example { "query": "transfer learning" }.')
@@ -116,6 +118,7 @@ const TOOLS: ToolDescriptor[] = [
     description:
       'List every section of the ai-know.org knowledge base — concept sections and curated tool sections — with how many items each holds and the URL of its page and markdown twin.',
     inputSchema: { type: 'object', properties: {} },
+    annotations: { readOnlyHint: true },
     async execute() {
       const describe = (kind: string) => (section: { id: string; title: string; items: unknown[] }) => ({
         kind,
@@ -146,6 +149,7 @@ const TOOLS: ToolDescriptor[] = [
       properties: { page: { type: 'string', description: 'Page path without extension, e.g. "ai-basics".' } },
       required: ['page'],
     },
+    annotations: { readOnlyHint: true },
     async execute({ page }) {
       const slug = String(page ?? '').trim().replace(/^\/+|\/+$/g, '').replace(/\.md$/, '')
       if (!/^[a-z0-9][a-z0-9_-]*$/i.test(slug)) {
@@ -160,27 +164,31 @@ const TOOLS: ToolDescriptor[] = [
   },
 ]
 
-function host(): ModelContextHost | undefined {
-  const fromNavigator = (navigator as Navigator & { modelContext?: ModelContextHost }).modelContext
-  const fromDocument = (document as Document & { modelContext?: ModelContextHost }).modelContext
-  return fromNavigator ?? fromDocument
+declare global {
+  interface Document {
+    modelContext?: ModelContextHost
+  }
+  interface Navigator {
+    /** @deprecated alias of document.modelContext */
+    modelContext?: ModelContextHost
+  }
 }
+
+/** An agent host that rejects a registration must never break the page. */
+const ignore = () => {}
 
 export function registerWebMcpTools(): boolean {
   try {
-    const target = host()
-    if (!target) return false
-    if (typeof target.registerTool === 'function') {
-      for (const tool of TOOLS) target.registerTool(tool)
+    if (document.modelContext) {
+      for (const tool of TOOLS) Promise.resolve(document.modelContext.registerTool(tool)).catch(ignore)
       return true
     }
-    if (typeof target.provideContext === 'function') {
-      target.provideContext({ tools: TOOLS })
+    if (navigator.modelContext) {
+      for (const tool of TOOLS) Promise.resolve(navigator.modelContext.registerTool(tool)).catch(ignore)
       return true
     }
     return false
   } catch {
-    // An agent host that rejects a registration must never break the page.
     return false
   }
 }
