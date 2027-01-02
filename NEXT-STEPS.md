@@ -5,14 +5,13 @@ see the header of `.github/workflows/news-refresh.yml`), so check `origin/main` 
 
 ## Open
 
-- **Publish the `ai-know` npm package** (`sdk/`, built and tested 2027-01-02). After the site deploy
-  that ships `/api/v1/`: `cd sdk && npm publish`. Then set `sdkOnNpm` to `true` in
-  `client/data/site_flags.json`, and the developers page shows the install commands.
-- **Decide whether to move the host to Vercel** (built and tested locally 2027-01-02, never deployed):
-  steps, rollback and side effects in `docs/hosting-move.md`. MCP Registry entries come after it.
+- **List the two MCP servers in the official MCP Registry** once `/.well-known/mcp-registry-auth` is live:
+  commands in `docs/hosting-move.md`, "After the move".
 
 ## Recently done
 
+- **2027-01-02**: the site moved from GitHub Pages to Vercel (`docs/hosting-move.md`), and the `ai-know`
+  npm package 1.0.0 went live, so `sdkOnNpm` is `true`.
 - **2027-01-02**: versioned `/api/v1/` JSON files, `/developers` page, typed OpenAPI, `ard.json`,
   WebMCP on `document.modelContext`, not-found page, `o200k_base` token counting, first tests.
 - **Saturday news cron** (watched since 2026-10-11): running again, a news commit every Saturday
