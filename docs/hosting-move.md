@@ -139,15 +139,14 @@ back. Registry entries would be: see below.
 ## After the move
 
 1. Publish the two servers to the official MCP Registry. The files are in
-   [`mcp-registry/`](mcp-registry/). On macOS use OpenSSL 3 (`brew install openssl@3 mcp-publisher`):
+   [`mcp-registry/`](mcp-registry/). The domain proof is `client/public/.well-known/mcp-registry-auth`
+   (public half only); the private key is `~/.config/ai-know/mcp-registry-key.pem` on Leon's Mac, so keep a copy
+   in a password manager. On macOS use OpenSSL 3 (`brew install openssl@3 mcp-publisher`), in bash:
 
    ```bash
    O=/opt/homebrew/opt/openssl@3/bin/openssl
-   $O genpkey -algorithm Ed25519 -out ~/ai-know-mcp.pem    # keep it out of the repository
-   echo "v=MCPv1; k=ed25519; p=$($O pkey -in ~/ai-know-mcp.pem -pubout -outform DER | tail -c 32 | base64)"
-   # add that line as a TXT record on ai-know.org (@), wait until `dig TXT ai-know.org` shows it
-   MCP_PRIVATE_KEY="$($O pkey -in ~/ai-know-mcp.pem -noout -text | sed -n '/priv:/,/pub:/p' | sed '1d;$d' | tr -d ' :\n')" \
-     mcp-publisher login dns --domain ai-know.org
+   curl -s https://ai-know.org/.well-known/mcp-registry-auth    # v=MCPv1; k=ed25519; p=...
+   mcp-publisher login http --domain ai-know.org --private-key-file <($O pkey -in ~/.config/ai-know/mcp-registry-key.pem -noout -text | sed -n '/priv:/,/pub:/p' | sed '1d;$d' | tr -d ' :\n')
    mcp-publisher publish docs/mcp-registry/knowledge.server.json
    mcp-publisher publish docs/mcp-registry/docs.server.json
    ```
