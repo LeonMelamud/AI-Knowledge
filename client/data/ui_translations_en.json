@@ -24,7 +24,7 @@
   "calculateTokens": "Calculate Tokens",
   "numberOfTokens": "Number of tokens",
   "encoderLoadFailed": "Couldn't load the token encoder. The site may have been updated — please reload the page and try again.",
-  "tokenExplanation": "Large Language Models like GPT-4 use tokens instead of words to represent text more efficiently. Words are split into smaller units called tokens, which allow the model to better capture patterns and relationships in the data. Tokens are optimized for these models and provide a more compact representation of the text.\n\nThe getEncoding('gpt2') function from the js-tiktoken library provides an encoder specifically designed for the GPT model, which is a powerful language model trained by OpenAI. This encoder converts the input text into a sequence of tokens that can be processed by the GPT model.",
+  "tokenExplanation": "Large language models read text as tokens, not words. A token is a short run of characters: a common English word is often one token, while Hebrew, code and rare words are split into several. Models charge by the token and limit how many fit in one request.\n\nThis calculator uses o200k_base, the vocabulary OpenAI's GPT-4o and GPT-5 models use, through the open-source js-tiktoken library. The vocabulary downloads the first time you count, and the counting runs on your device.\n\nOther companies, such as Anthropic and Google, use their own vocabularies. For their models the number here is an estimate, not an exact count.",
   "hotNews": "Hot News",
   "viewHotNews": "View Hot News",
   "maintenanceMessage": "Server is under maintenance for cloud LLM services, fork the project from git to play with it locally.",

@@ -68,8 +68,8 @@ feature list.
 
 ## Counting tokens
 
-`https://ai-know.org/calculator` counts LLM tokens (js-tiktoken GPT-2) entirely
-in the browser. In a browser session the page registers a WebMCP tool,
+`https://ai-know.org/calculator` counts LLM tokens (o200k_base, the vocabulary of
+OpenAI's GPT-4o and GPT-5) entirely in the browser. In a browser session the page registers a WebMCP tool,
 `count_tokens`, taking `{ "text": "…" }`. There is no server-side endpoint — do
 not try to POST text anywhere.
 

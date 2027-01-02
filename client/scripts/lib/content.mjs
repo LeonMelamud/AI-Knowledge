@@ -373,9 +373,9 @@ Site index: ${BASE_URL}llms.txt
     // The form carries WebMCP annotations so a browser agent can drive it; the
     // React version registers the same capability as a real tool (lib/webmcp.ts).
     body: `<h1>Token Calculator — count LLM tokens</h1>
-    ${p('Paste any text and get the number of tokens a large language model would charge for. The count is computed entirely in your browser with the js-tiktoken GPT-2 encoder: the text is never uploaded, logged or stored anywhere.')}
+    ${p('Paste any text and get the number of tokens in it. The count uses o200k_base, the vocabulary of OpenAI\'s GPT-4o and GPT-5 models, and is computed entirely in your browser: the text is never uploaded, logged or stored anywhere.')}
     ${p('Language models bill and truncate by token, not by word: roughly four characters of English make one token, while Hebrew, code and rare words cost more. Counting before you send a prompt is how you keep a request inside a context window and predict its price.')}
-    <form toolname="count_tokens" tooldescription="Count the number of LLM tokens (js-tiktoken GPT-2 encoding) in a piece of text. Runs locally in the browser; the text is not uploaded." action="/calculator" method="get">
+    <form toolname="count_tokens" tooldescription="Count the number of LLM tokens (OpenAI o200k_base vocabulary, used by GPT-4o and GPT-5) in a piece of text. Runs locally in the browser; the text is not uploaded." action="/calculator" method="get">
       <label for="tokens-input">Text to count</label>
       <textarea id="tokens-input" name="text" toolname="text" tooldescription="The text whose tokens should be counted" rows="6"></textarea>
       <button type="submit">Calculate tokens</button>
@@ -383,9 +383,9 @@ Site index: ${BASE_URL}llms.txt
     ${p('This page needs JavaScript to compute a count, because the encoder runs on your device. Agents can call the same capability as a WebMCP tool named count_tokens once the page has loaded.')}`,
     markdown: `# Token Calculator — count LLM tokens
 
-> Count the tokens a large language model would charge for any text. Canonical page: ${BASE_URL}calculator/
+> Count the LLM tokens in any text. Canonical page: ${BASE_URL}calculator/
 
-The count runs entirely in the browser using the js-tiktoken GPT-2 encoder. Text is never uploaded, logged or stored.
+The count runs entirely in the browser and uses o200k_base, the vocabulary of OpenAI's GPT-4o and GPT-5 models. Text is never uploaded, logged or stored. Other vendors use their own vocabularies, so treat the number as an estimate for their models.
 
 Language models bill and truncate by token, not by word: roughly four characters of English make one token, while Hebrew, code and rare words cost more.
 
@@ -740,7 +740,7 @@ export function jsonLdFor(route) {
       operatingSystem: 'Any browser',
       url,
       description:
-        'Counts the LLM tokens in any text using the js-tiktoken GPT-2 encoding. Runs entirely in the browser; the text is never uploaded.',
+        'Counts the LLM tokens in any text with o200k_base, the vocabulary of OpenAI\'s GPT-4o and GPT-5 models. Runs entirely in the browser; the text is never uploaded.',
       isAccessibleForFree: true,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       featureList: ['Token count for arbitrary text', 'Runs in the browser with no upload', 'WebMCP tool: count_tokens'],

@@ -41,7 +41,7 @@ export default function Calculator() {
           capability is registered as the count_tokens tool in lib/webmcp.ts. */}
       <form
         toolname="count_tokens"
-        tooldescription="Count the number of LLM tokens (js-tiktoken GPT-2 encoding) in a piece of text. Runs locally in the browser; the text is not uploaded."
+        tooldescription="Count the number of LLM tokens (OpenAI o200k_base vocabulary, used by GPT-4o and GPT-5) in a piece of text. Runs locally in the browser; the text is not uploaded."
         onSubmit={(event) => {
           event.preventDefault()
           calculate()

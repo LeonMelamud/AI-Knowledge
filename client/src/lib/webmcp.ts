@@ -7,7 +7,7 @@
 // others a single provideContext({ tools }), and some attach it to document.
 // All four shapes are tried and none is required.
 import { getConcepts, getTools } from './data'
-import { loadEncoder } from './tokens'
+import { ENCODING, loadEncoder } from './tokens'
 
 const SITE = 'https://ai-know.org'
 
@@ -40,7 +40,7 @@ const TOOLS: ToolDescriptor[] = [
   {
     name: 'count_tokens',
     description:
-      'Count the number of LLM tokens (js-tiktoken GPT-2 encoding) in a piece of text. Runs entirely in this browser tab — the text is never uploaded, logged or stored.',
+      'Count the number of LLM tokens (OpenAI o200k_base vocabulary, used by GPT-4o and GPT-5) in a piece of text. Runs entirely in this browser tab — the text is never uploaded, logged or stored.',
     inputSchema: {
       type: 'object',
       properties: { text: { type: 'string', description: 'The text whose tokens should be counted.' } },
@@ -49,7 +49,7 @@ const TOOLS: ToolDescriptor[] = [
     async execute({ text }) {
       const value = String(text ?? '')
       const encode = await loadEncoder()
-      return reply({ tokens: encode(value), characters: value.length, encoding: 'gpt2' })
+      return reply({ tokens: encode(value), characters: value.length, encoding: ENCODING })
     },
   },
   {
