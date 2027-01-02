@@ -1,0 +1,55 @@
+{
+  "name": "ai-know",
+  "version": "1.0.0",
+  "description": "Official SDK and CLI for Guide to AI (ai-know.org), a free AI knowledge base: AI concepts explained, curated AI tools and AI news. No API key.",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "ai-know": "cli.js"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "cli.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "ai-know",
+    "ai",
+    "artificial-intelligence",
+    "glossary",
+    "knowledge-base",
+    "ai-tools",
+    "ai-news",
+    "sdk",
+    "cli",
+    "api-client",
+    "ai-agents"
+  ],
+  "homepage": "https://ai-know.org/developers/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LeonMelamud/AI-Knowledge.git",
+    "directory": "sdk"
+  },
+  "bugs": {
+    "url": "https://github.com/LeonMelamud/AI-Knowledge/issues"
+  },
+  "author": "Leon Melamud (https://ai-know.org/about/)",
+  "license": "MIT"
+}
